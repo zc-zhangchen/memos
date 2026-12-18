@@ -1,6 +1,7 @@
 package instancesetting
 
 import (
+	"slices"
 	"strings"
 
 	"github.com/pkg/errors"
@@ -178,6 +179,12 @@ func generalSettingFromStore(setting *storepb.InstanceGeneralSetting) *apipb.Ins
 			LogoUrl:     setting.CustomProfile.LogoUrl,
 		}
 	}
+	if setting.BgmSetting != nil {
+		generalSetting.BgmSetting = bgmSettingFromStore(setting.BgmSetting)
+	}
+	if setting.OpeningEffectSetting != nil {
+		generalSetting.OpeningEffectSetting = openingEffectSettingFromStore(setting.OpeningEffectSetting)
+	}
 	return generalSetting
 }
 
@@ -201,7 +208,101 @@ func generalSettingToStore(setting *apipb.InstanceSetting_GeneralSetting) *store
 			LogoUrl:     setting.CustomProfile.LogoUrl,
 		}
 	}
+	if setting.BgmSetting != nil {
+		generalSetting.BgmSetting = bgmSettingToStore(setting.BgmSetting)
+	}
+	if setting.OpeningEffectSetting != nil {
+		generalSetting.OpeningEffectSetting = openingEffectSettingToStore(setting.OpeningEffectSetting)
+	}
 	return generalSetting
+}
+
+func bgmSettingFromStore(setting *storepb.InstanceBgmSetting) *apipb.InstanceSetting_GeneralSetting_BgmSetting {
+	if setting == nil {
+		return nil
+	}
+	result := &apipb.InstanceSetting_GeneralSetting_BgmSetting{
+		Enabled:               setting.Enabled,
+		AutoplayOnInteraction: setting.AutoplayOnInteraction,
+		DefaultVolume:         setting.DefaultVolume,
+		DefaultPlayMode:       apipb.InstanceSetting_GeneralSetting_BgmPlayMode(setting.DefaultPlayMode),
+	}
+	if len(setting.Tracks) > 0 {
+		result.Tracks = make([]*apipb.InstanceSetting_GeneralSetting_BgmTrack, 0, len(setting.Tracks))
+		for _, track := range setting.Tracks {
+			if track == nil {
+				continue
+			}
+			result.Tracks = append(result.Tracks, &apipb.InstanceSetting_GeneralSetting_BgmTrack{
+				Id:                 track.Id,
+				Title:              track.Title,
+				Artist:             track.Artist,
+				AudioUrl:           track.AudioUrl,
+				AudioAttachmentUid: track.AudioAttachmentUid,
+				CoverUrl:           track.CoverUrl,
+				CoverAttachmentUid: track.CoverAttachmentUid,
+			})
+		}
+	}
+	return result
+}
+
+func bgmSettingToStore(setting *apipb.InstanceSetting_GeneralSetting_BgmSetting) *storepb.InstanceBgmSetting {
+	if setting == nil {
+		return nil
+	}
+	result := &storepb.InstanceBgmSetting{
+		Enabled:               setting.Enabled,
+		AutoplayOnInteraction: setting.AutoplayOnInteraction,
+		DefaultVolume:         setting.DefaultVolume,
+		DefaultPlayMode:       storepb.InstanceBgmPlayMode(setting.DefaultPlayMode),
+	}
+	if len(setting.Tracks) > 0 {
+		result.Tracks = make([]*storepb.InstanceBgmTrack, 0, len(setting.Tracks))
+		for _, track := range setting.Tracks {
+			if track == nil {
+				continue
+			}
+			result.Tracks = append(result.Tracks, &storepb.InstanceBgmTrack{
+				Id:                 track.Id,
+				Title:              track.Title,
+				Artist:             track.Artist,
+				AudioUrl:           track.AudioUrl,
+				AudioAttachmentUid: track.AudioAttachmentUid,
+				CoverUrl:           track.CoverUrl,
+				CoverAttachmentUid: track.CoverAttachmentUid,
+			})
+		}
+	}
+	return result
+}
+
+func openingEffectSettingFromStore(setting *storepb.InstanceOpeningEffectSetting) *apipb.InstanceSetting_GeneralSetting_OpeningEffectSetting {
+	if setting == nil {
+		return nil
+	}
+	return &apipb.InstanceSetting_GeneralSetting_OpeningEffectSetting{
+		Enabled:     setting.Enabled,
+		Style:       apipb.InstanceSetting_GeneralSetting_OpeningEffectStyle(setting.Style),
+		DisplayMode: apipb.InstanceSetting_GeneralSetting_OpeningEffectMode(setting.DisplayMode),
+		Headline:    setting.Headline,
+		Subtitles:   slices.Clone(setting.Subtitles),
+		HudLabel:    setting.HudLabel,
+	}
+}
+
+func openingEffectSettingToStore(setting *apipb.InstanceSetting_GeneralSetting_OpeningEffectSetting) *storepb.InstanceOpeningEffectSetting {
+	if setting == nil {
+		return nil
+	}
+	return &storepb.InstanceOpeningEffectSetting{
+		Enabled:     setting.Enabled,
+		Style:       storepb.InstanceOpeningEffectStyle(setting.Style),
+		DisplayMode: storepb.InstanceOpeningEffectMode(setting.DisplayMode),
+		Headline:    setting.Headline,
+		Subtitles:   slices.Clone(setting.Subtitles),
+		HudLabel:    setting.HudLabel,
+	}
 }
 
 func storageSettingFromStore(settingpb *storepb.InstanceStorageSetting) *apipb.InstanceSetting_StorageSetting {

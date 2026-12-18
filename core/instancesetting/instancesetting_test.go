@@ -54,6 +54,47 @@ func TestValidateGeneral(t *testing.T) {
 	require.NoError(t, Validate(general(6)))
 	require.ErrorContains(t, Validate(general(7)), "week_start_day_offset")
 	require.ErrorContains(t, Validate(general(-2)), "week_start_day_offset")
+
+	withBgm := func(bgm *storepb.InstanceBgmSetting) *storepb.InstanceSetting {
+		return &storepb.InstanceSetting{
+			Key: storepb.InstanceSettingKey_GENERAL,
+			Value: &storepb.InstanceSetting_GeneralSetting{GeneralSetting: &storepb.InstanceGeneralSetting{
+				BgmSetting: bgm,
+			}},
+		}
+	}
+	require.NoError(t, Validate(withBgm(&storepb.InstanceBgmSetting{
+		Enabled:       true,
+		DefaultVolume: 0.7,
+		Tracks: []*storepb.InstanceBgmTrack{
+			{Id: "1", Title: "Song", AudioUrl: "https://cdn.example.com/song.mp3", CoverUrl: "/file/attachments/c1/cover.png"},
+		},
+	})))
+	require.ErrorContains(t, Validate(withBgm(&storepb.InstanceBgmSetting{DefaultVolume: 1.5})), "default_volume")
+	require.ErrorContains(t, Validate(withBgm(&storepb.InstanceBgmSetting{
+		Tracks: []*storepb.InstanceBgmTrack{{Id: "1", Title: "Bad", AudioUrl: "javascript:alert(1)"}},
+	})), "audio_url")
+	require.ErrorContains(t, Validate(withBgm(&storepb.InstanceBgmSetting{
+		Tracks: []*storepb.InstanceBgmTrack{{Id: "1", Title: "Empty"}},
+	})), "requires audio_url or audio_attachment_uid")
+
+	withEffect := func(effect *storepb.InstanceOpeningEffectSetting) *storepb.InstanceSetting {
+		return &storepb.InstanceSetting{
+			Key: storepb.InstanceSettingKey_GENERAL,
+			Value: &storepb.InstanceSetting_GeneralSetting{GeneralSetting: &storepb.InstanceGeneralSetting{
+				OpeningEffectSetting: effect,
+			}},
+		}
+	}
+	require.NoError(t, Validate(withEffect(&storepb.InstanceOpeningEffectSetting{
+		Enabled:     true,
+		Style:       storepb.InstanceOpeningEffectStyle_INSTANCE_OPENING_EFFECT_STYLE_ZEN_INK,
+		DisplayMode: storepb.InstanceOpeningEffectMode_INSTANCE_OPENING_EFFECT_MODE_SPLASH_GATE,
+		Subtitles:   []string{"Line 1", "Line 2"},
+	})))
+	require.ErrorContains(t, Validate(withEffect(&storepb.InstanceOpeningEffectSetting{
+		Style: storepb.InstanceOpeningEffectStyle(99),
+	})), "style")
 }
 
 func TestValidateAccess(t *testing.T) {

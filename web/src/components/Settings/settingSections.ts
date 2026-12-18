@@ -11,6 +11,7 @@ import {
   KeyRoundIcon,
   type LucideIcon,
   MailIcon,
+  Music2Icon,
   Settings2Icon,
   SparklesIcon,
   SquarePenIcon,
@@ -22,6 +23,7 @@ import {
 import { type ComponentType } from "react";
 import AccessTokenSection from "@/components/Settings/AccessTokenSection";
 import AISection from "@/components/Settings/AISection";
+import AmbienceSection from "@/components/Settings/AmbienceSection";
 import ConfigurationSection from "@/components/Settings/ConfigurationSection";
 import EditorSection from "@/components/Settings/EditorSection";
 import InstanceSection from "@/components/Settings/InstanceSection";
@@ -51,6 +53,7 @@ export type SettingSectionKey =
   | "webhook"
   | "member"
   | "system"
+  | "ambience"
   | "storage"
   | "usage-limits"
   | "notification"
@@ -134,6 +137,14 @@ export const SETTINGS_SECTIONS: SettingSectionDefinition[] = [
     labelKey: "setting.system.label",
     icon: Settings2Icon,
     component: InstanceSection,
+  },
+  {
+    key: "ambience",
+    scope: "admin",
+    labelKey: "setting.ambience.label",
+    icon: Music2Icon,
+    component: AmbienceSection,
+    preloadSettingKeys: [InstanceSetting_Key.GENERAL],
   },
   {
     key: "ai",

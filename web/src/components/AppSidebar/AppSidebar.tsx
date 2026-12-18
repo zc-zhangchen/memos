@@ -11,6 +11,7 @@ import {
   type LucideIcon,
   MapIcon,
   MenuIcon,
+  PanelLeftCloseIcon,
   PaperclipIcon,
   SearchIcon,
   SquarePenIcon,
@@ -19,7 +20,6 @@ import {
 import { useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { MAP_MEMO_FILTER } from "@/components/MapView/useMapMemos";
-import { MemoDetailSidebar } from "@/components/MemoDetailSidebar";
 import MemoDisplaySettingMenu from "@/components/MemoDisplaySettingMenu";
 import { DEFAULT_SETTING_SECTION, SETTINGS_SECTIONS } from "@/components/Settings/settingSections";
 import StatisticsView from "@/components/StatisticsView";
@@ -39,15 +39,18 @@ import { cn } from "@/lib/utils";
 import { collectionNavigationPath, ROUTES } from "@/router/routes";
 import { User_Role, UserNotification_Status } from "@/types/proto/api/user_service_pb";
 import { useTranslate } from "@/utils/i18n";
+import ArchiveLogsSection from "./ArchiveLogsSection";
+import CategoryTreeSection from "./CategoryTreeSection";
 import CommonSidebarContent from "./CommonSidebarContent";
 import { getSidebarRouteKind } from "./routes";
+import QuickLocaleSwitcher from "./QuickLocaleSwitcher";
 import SidebarAccount from "./SidebarAccount";
 import SidebarRow, { SIDEBAR_ROW_CLASSES, SidebarRowIconSlot, sidebarRowStateAttributes, sidebarRowStateClasses } from "./SidebarRow";
 import SidebarSection, { SIDEBAR_SECTION_STACK_CLASSES } from "./SidebarSection";
+import SiteVisitorStats from "./SiteVisitorStats";
 import SpaceSwitcher from "./SpaceSwitcher";
 import { HeaderSyncStatus } from "./SyncStatus";
 import { SIDEBAR_NAV_LEADING_SLOT_CLASSES, SIDEBAR_RAIL_CLASSES, sidebarSurfaceVariants } from "./sidebar-layout";
-import TagsSection from "./TagsSection";
 import ViewsSection from "./ViewsSection";
 
 const NewMemoAction = ({ onClick }: { onClick: () => void }) => {
@@ -69,11 +72,13 @@ const CollectionSidebarContent = ({
   context,
   showStatistics = true,
   scopeFilter,
+  highlightCategory,
 }: {
   context: "home" | "explore" | "archived";
   showStatistics?: boolean;
   /** A page that can only show part of the collection counts that part, so a tag never promises memos the page cannot show. */
   scopeFilter?: string;
+  highlightCategory?: string;
 }) => {
   const t = useTranslate();
   const currentUser = useCurrentUser();
@@ -95,17 +100,30 @@ const CollectionSidebarContent = ({
   });
 
   const tagStateScope = isUserLevelCollection ? context : `${creatorUsername ?? "all"}${selectedSpaceName ? `:${selectedSpaceName}` : ""}`;
+  const totalPostCount = Object.values(statistics.activityStats).reduce((sum, count) => sum + count, 0);
 
   return (
     <div className={SIDEBAR_SECTION_STACK_CLASSES}>
+      <CategoryTreeSection
+        tagCount={tags}
+        totalPostCount={totalPostCount}
+        scope={tagStateScope}
+        highlightPath={highlightCategory}
+        onSelect={() => setMobileOpen(false)}
+      />
+      <ArchiveLogsSection activityStats={statistics.activityStats} onSelect={() => setMobileOpen(false)} />
+      {currentUser && <ViewsSection />}
       {showStatistics && (
-        <SidebarSection ariaLabel={t("common.statistics")}>
+        <SidebarSection
+          label={t("blog.activity-calendar")}
+          ariaLabel={t("common.statistics")}
+          collapsible
+          defaultOpen={false}
+          storageKey="sidebar-section:calendar"
+        >
           <StatisticsView statisticsData={statistics} onDateSelect={() => setMobileOpen(false)} />
         </SidebarSection>
       )}
-      {/* Every collection route narrows the same way: views (yours, so signed-in only), days, tags. */}
-      {currentUser && <ViewsSection />}
-      <TagsSection tagCount={tags} scope={tagStateScope} onSelect={() => setMobileOpen(false)} />
     </div>
   );
 };
@@ -227,26 +245,10 @@ const SettingsSidebarContent = () => {
   );
 };
 
-const MemoDetailSidebarContent = () => {
-  const { memoDetail, closeMobileThen } = useAppSidebar();
-  if (!memoDetail) return null;
-  const runAndClose = (action: (() => void) | undefined) => (action ? () => closeMobileThen(action) : undefined);
-  return (
-    <MemoDetailSidebar
-      memo={memoDetail.memo}
-      parentMemo={memoDetail.parentMemo}
-      parentStatus={memoDetail.parentStatus}
-      onParentRetry={memoDetail.onParentRetry}
-      parentPage={memoDetail.from}
-      commentCount={memoDetail.commentCount}
-      forceReadonly={memoDetail.readonly}
-      onEdit={runAndClose(memoDetail.onEdit)}
-      onCommentsOpen={runAndClose(memoDetail.onCommentsOpen)}
-      onCommentCreate={runAndClose(memoDetail.onCommentCreate)}
-      onShareImageOpen={runAndClose(memoDetail.onShareImageOpen)}
-      className="pb-2"
-    />
-  );
+const MemoReadingSidebarContent = () => {
+  const { memoDetail } = useAppSidebar();
+  const highlightCategory = memoDetail?.memo.tags?.find((tag) => Boolean(tag) && !tag.startsWith("_"));
+  return <CollectionSidebarContent context="explore" showStatistics={false} highlightCategory={highlightCategory} />;
 };
 
 const RouteSidebarContent = () => {
@@ -255,13 +257,14 @@ const RouteSidebarContent = () => {
   if (kind === "home" || kind === "archived" || kind === "explore") {
     return <CollectionSidebarContent context={kind} />;
   }
+  if (kind === "archives") return <CollectionSidebarContent context="explore" showStatistics={false} />;
   if (kind === "views") return <ViewsSection manageActive />;
   if (kind === "calendar") return <CollectionSidebarContent context="home" showStatistics={false} />;
   if (kind === "map") return <CollectionSidebarContent context="home" showStatistics={false} scopeFilter={MAP_MEMO_FILTER} />;
   if (kind === "attachments") return <AttachmentsSidebarContent />;
   if (kind === "inbox") return <InboxSidebarContent />;
   if (kind === "settings") return <SettingsSidebarContent />;
-  if (kind === "memo") return <MemoDetailSidebarContent />;
+  if (kind === "memo") return <MemoReadingSidebarContent />;
   if (kind === "common") return <CommonSidebarContent />;
   return null;
 };
@@ -388,13 +391,36 @@ const GlobalNavigation = () => {
   );
 };
 
-const AppSidebar = ({ className }: { className?: string }) => {
+const AppSidebar = ({ className, showCollapseButton = false }: { className?: string; showCollapseButton?: boolean }) => {
+  const t = useTranslate();
   const { canOpen: canCompose, openEditor } = useGlobalMemoEditor();
+  const { setDesktopCollapsed } = useAppSidebar();
   return (
     <aside className={cn("mu-compact flex h-full w-full select-none flex-col bg-mu-canvas text-mu-text-secondary", className)}>
-      <div data-sidebar-header className={cn("flex h-13 shrink-0 items-center justify-between gap-2", SIDEBAR_RAIL_CLASSES)}>
+      <div data-sidebar-header className={cn("flex h-13 shrink-0 items-center justify-between gap-1", SIDEBAR_RAIL_CLASSES)}>
         <SpaceSwitcher className="min-w-0" size="header" />
-        {canCompose && <NewMemoAction onClick={openEditor} />}
+        <div className="flex shrink-0 items-center gap-1">
+          {canCompose && <NewMemoAction onClick={openEditor} />}
+          <QuickLocaleSwitcher />
+          {showCollapseButton && (
+            <Tooltip.Provider>
+              <Tooltip.Root>
+                <Tooltip.Trigger
+                  render={
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      icon={<PanelLeftCloseIcon />}
+                      aria-label={t("blog.collapse-sidebar")}
+                      onClick={() => setDesktopCollapsed(true)}
+                    />
+                  }
+                />
+                <Tooltip.Popup side="bottom">{t("blog.collapse-sidebar")}</Tooltip.Popup>
+              </Tooltip.Root>
+            </Tooltip.Provider>
+          )}
+        </div>
       </div>
       <GlobalNavigation />
       <div className="mx-3 mt-2 border-t border-mu-line/70" />
@@ -412,6 +438,7 @@ const AppSidebar = ({ className }: { className?: string }) => {
         <div className="shrink-0 grow pb-5">
           <RouteSidebarContent />
         </div>
+        <SiteVisitorStats />
         <SidebarAccount />
       </div>
     </aside>
@@ -439,6 +466,7 @@ export const MobileAppHeader = () => {
       </Tooltip.Root>
       <SpaceSwitcher className="max-w-[12rem]" size="md" />
       <HeaderSyncStatus />
+      <QuickLocaleSwitcher className="ms-auto" />
     </header>
   );
 };

@@ -2,11 +2,13 @@ import { Badge, Button, Tooltip } from "@usememos/ui";
 import dayjs from "dayjs";
 import { isEqual } from "lodash-es";
 import {
+  ArchiveIcon,
   BookmarkIcon,
   CalendarIcon,
   CheckCircleIcon,
   CodeIcon,
   EyeIcon,
+  FolderIcon,
   HashIcon,
   ImageIcon,
   LinkIcon,
@@ -43,6 +45,14 @@ interface FilterConfig {
 const FILTER_CONFIGS: Record<FilterFactor, FilterConfig> = {
   tagSearch: {
     icon: HashIcon,
+    getLabel: (value) => value,
+  },
+  categoryPrefix: {
+    icon: FolderIcon,
+    getLabel: (value) => value.split("/").join(" / "),
+  },
+  archivePeriod: {
+    icon: ArchiveIcon,
     getLabel: (value) => value,
   },
   visibility: {

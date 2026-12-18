@@ -4,7 +4,13 @@ import { type MemoTimeBasis, useView } from "@/contexts/ViewContext";
 import useCurrentUser from "@/hooks/useCurrentUser";
 import { useDevicePreferences } from "@/hooks/useDevicePreferences";
 import { useMemoViews } from "@/hooks/useUserQueries";
-import { buildTimestampRangeFilter, getLocalDayTimestampRange, getTimeBasisField } from "@/lib/calendar-utils";
+import {
+  buildTimestampRangeFilter,
+  getLocalDayTimestampRange,
+  getLocalMonthTimestampRange,
+  getLocalYearTimestampRange,
+  getTimeBasisField,
+} from "@/lib/calendar-utils";
 import { combineCELFilters, TOP_LEVEL_MEMO_FILTER } from "@/lib/cel-filter";
 import { getMemoViewId } from "@/lib/memo-views";
 import { buildMemoCreatorFilter, getVisibilityName } from "@/lib/resource-names";
@@ -64,6 +70,19 @@ export const buildMemoFilter = ({
       conditions.push(filter.value);
     } else if (filter.factor === "tagSearch") {
       conditions.push(`tag in [${escapeFilterValue(filter.value)}]`);
+    } else if (filter.factor === "categoryPrefix") {
+      const normalized = filter.value.replace(/^\/+|\/+$/g, "");
+      if (normalized) {
+        // Match both posts filed directly under this folder and any nested subfolder (`folder/...`).
+        conditions.push(
+          `tag in [${escapeFilterValue(normalized)}] || tags.exists(t, t.startsWith(${escapeFilterValue(`${normalized}/`)}))`,
+        );
+      }
+    } else if (filter.factor === "archivePeriod") {
+      const range = /^\d{4}$/.test(filter.value) ? getLocalYearTimestampRange(filter.value) : getLocalMonthTimestampRange(filter.value);
+      if (range) {
+        conditions.push(buildTimestampRangeFilter(getTimeBasisField(timeBasis), range));
+      }
     } else if (filter.factor === "pinned") {
       if (includePinned) {
         conditions.push(`pinned`);

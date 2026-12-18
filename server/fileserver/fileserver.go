@@ -723,9 +723,13 @@ func (s *FileServerService) getMotionPath(attachment *store.Attachment) (string,
 
 // checkAttachmentPermission verifies the user has permission to access the attachment.
 func (s *FileServerService) checkAttachmentPermission(ctx context.Context, r *http.Request, attachment *store.Attachment) (access.MemoReadClass, error) {
-	// For unlinked attachments, only the creator or an admin can access, as in
-	// the API's GetAttachment.
+	// For unlinked attachments, allow streaming when referenced by an enabled
+	// instance BGM playlist (public on public instances, any signed-in member
+	// on private instances); otherwise only the creator or an admin can access.
 	if attachment.MemoID == nil {
+		if handled, readClass, err := s.checkBgmAttachmentPermission(ctx, r, attachment.UID); handled {
+			return readClass, err
+		}
 		user, err := s.getCurrentUser(ctx, r)
 		if err != nil {
 			return access.MemoReadClassPrivate, &httphandler.Error{Code: http.StatusInternalServerError, Message: "failed to get current user", Cause: err}
@@ -796,6 +800,46 @@ func (s *FileServerService) checkAttachmentPermission(ctx context.Context, r *ht
 	default:
 		return access.MemoReadClassPrivate, &httphandler.Error{Code: http.StatusForbidden, Message: "forbidden access"}
 	}
+}
+
+// checkBgmAttachmentPermission allows read access to unlinked audio or cover
+// attachments referenced by an enabled instance BGM setting.
+func (s *FileServerService) checkBgmAttachmentPermission(ctx context.Context, r *http.Request, attachmentUID string) (bool, access.MemoReadClass, error) {
+	generalSetting, err := s.Store.GetInstanceGeneralSetting(ctx)
+	if err != nil {
+		return true, access.MemoReadClassPrivate, &httphandler.Error{Code: http.StatusInternalServerError, Message: "failed to get instance general setting", Cause: err}
+	}
+	bgm := generalSetting.GetBgmSetting()
+	if bgm == nil || !bgm.GetEnabled() {
+		return false, access.MemoReadClassPrivate, nil
+	}
+	referenced := false
+	for _, track := range bgm.GetTracks() {
+		if track.GetAudioAttachmentUid() == attachmentUID || track.GetCoverAttachmentUid() == attachmentUID {
+			referenced = true
+			break
+		}
+	}
+	if !referenced {
+		return false, access.MemoReadClassPrivate, nil
+	}
+
+	allowAnonymous, err := s.Store.AllowsAnonymousAccess(ctx)
+	if err != nil {
+		return true, access.MemoReadClassPrivate, &httphandler.Error{Code: http.StatusInternalServerError, Message: "failed to get instance access policy", Cause: err}
+	}
+	if allowAnonymous {
+		return true, access.MemoReadClassPublic, nil
+	}
+
+	user, err := s.getCurrentUser(ctx, r)
+	if err != nil {
+		return true, access.MemoReadClassPrivate, &httphandler.Error{Code: http.StatusInternalServerError, Message: "failed to get current user", Cause: err}
+	}
+	if user == nil {
+		return true, access.MemoReadClassPrivate, &httphandler.Error{Code: http.StatusUnauthorized, Message: "unauthorized access"}
+	}
+	return true, access.MemoReadClassPrivate, nil
 }
 
 // getCurrentUser retrieves the current authenticated user from the request.

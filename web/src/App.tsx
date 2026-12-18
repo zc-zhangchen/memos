@@ -1,6 +1,7 @@
 import { DirectionProvider } from "@base-ui/react/direction-provider";
 import { useEffect } from "react";
 import { Outlet, ScrollRestoration } from "react-router-dom";
+import { AudioEngineProvider } from "./contexts/AudioEngineContext";
 import { useInstance } from "./contexts/InstanceContext";
 import { MemoBlurProvider } from "./contexts/MemoBlurContext";
 import { TimelineViewProvider } from "./contexts/ViewContext";
@@ -72,11 +73,13 @@ const App = () => {
 
   return (
     <DirectionProvider direction={direction}>
-      <TimelineViewProvider>
-        <MemoBlurProvider>
-          <Outlet />
-        </MemoBlurProvider>
-      </TimelineViewProvider>
+      <AudioEngineProvider>
+        <TimelineViewProvider>
+          <MemoBlurProvider>
+            <Outlet />
+          </MemoBlurProvider>
+        </TimelineViewProvider>
+      </AudioEngineProvider>
       <ScrollRestoration />
     </DirectionProvider>
   );

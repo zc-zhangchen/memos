@@ -15,6 +15,7 @@ import { SpaceRoute } from "./SpaceRoute";
 const AdminSignIn = lazyWithReload(() => import("@/pages/AdminSignIn"));
 const About = lazyWithReload(() => import("@/pages/About"));
 const Archived = lazyWithReload(() => import("@/pages/Archived"));
+const Archives = lazyWithReload(() => import("@/pages/Archives"));
 const AuthCallback = lazyWithReload(() => import("@/pages/AuthCallback"));
 const MemoMap = lazyWithReload(() => import("@/pages/Map"));
 const Calendar = lazyWithReload(() => import("@/pages/Calendar"));
@@ -102,6 +103,7 @@ export const routeConfig: RouteObject[] = [
                 children: [{ path: Routes.ABOUT, element: <About /> }],
               },
               { path: Routes.EXPLORE, element: <ExploreRoute /> },
+              { path: Routes.ARCHIVES, element: <Archives /> },
               { path: "memos/:uid", element: <MemoDetail /> },
               { path: "memos/shares/:token", element: <MemoDetail /> },
               // Like Timeline, the calendar is public: guests see the memos readable to them.

@@ -8,6 +8,7 @@ import { validationService } from "../services";
 import { useEditorContext, useEditorSelector } from "../state";
 import type { EditorToolbarProps } from "../types";
 import AudienceMenu from "./AudienceMenu";
+import CategoryPickerMenu from "./CategoryPickerMenu";
 import InsertMenu from "./InsertMenu";
 
 export const EditorToolbar: FC<EditorToolbarProps> = ({
@@ -125,6 +126,7 @@ export const EditorToolbar: FC<EditorToolbarProps> = ({
           onSpaceChange={canChooseSpace ? handleSpaceChange : undefined}
           disabled={isSaving}
         />
+        {!parentMemoName && <CategoryPickerMenu disabled={isSaving} />}
       </div>
 
       <div className="flex shrink-0 flex-row items-center justify-end gap-1">

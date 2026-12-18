@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 import { ROUTES, resolveCollectionRoute } from "@/router/routes";
 
 export type MemoTimeBasis = "create_time" | "update_time";
+export type MemoFeedStyle = "blog" | "stream";
 
 /** Upper bound on feed columns, in display order. 1 = single reading column; 0 = as many as fit. */
 export const MAX_COLUMNS_VALUES = [1, 2, 3, 0] as const;
@@ -13,22 +14,25 @@ interface ViewState {
   timeBasis?: MemoTimeBasis;
   sortTimeField?: MemoTimeBasis;
   maxColumns: MemoMaxColumns;
+  feedStyle: MemoFeedStyle;
 }
 
 interface ViewContextValue {
   orderByTimeAsc: boolean;
   timeBasis: MemoTimeBasis;
   maxColumns: MemoMaxColumns;
+  feedStyle: MemoFeedStyle;
   setOrderByTimeAsc: (value: boolean) => void;
   setTimeBasis: (field: MemoTimeBasis) => void;
   setMaxColumns: (value: MemoMaxColumns) => void;
+  setFeedStyle: (style: MemoFeedStyle) => void;
 }
 
 const ViewContext = createContext<ViewContextValue | null>(null);
 
 const LOCAL_STORAGE_KEY = "memos-view-setting";
 
-const DEFAULT_VIEW_STATE: ViewState = { orderByTimeAsc: false, maxColumns: 1 };
+const DEFAULT_VIEW_STATE: ViewState = { orderByTimeAsc: false, maxColumns: 1, feedStyle: "blog" };
 
 export function ViewProvider({ children, enabled = true }: { children: ReactNode; enabled?: boolean }) {
   const getInitialState = (): ViewState => {
@@ -41,10 +45,12 @@ export function ViewProvider({ children, enabled = true }: { children: ReactNode
         const maxColumns = MAX_COLUMNS_VALUES.includes(data.maxColumns as MemoMaxColumns)
           ? (data.maxColumns as MemoMaxColumns)
           : DEFAULT_VIEW_STATE.maxColumns;
+        const feedStyle: MemoFeedStyle = data.feedStyle === "stream" ? "stream" : "blog";
         return {
           orderByTimeAsc: Boolean(data.orderByTimeAsc ?? DEFAULT_VIEW_STATE.orderByTimeAsc),
           timeBasis,
           maxColumns,
+          feedStyle,
         };
       }
     } catch (error) {
@@ -77,6 +83,7 @@ export function ViewProvider({ children, enabled = true }: { children: ReactNode
   const setOrderByTimeAsc = (value: boolean) => updateState({ orderByTimeAsc: value });
   const setTimeBasis = (field: MemoTimeBasis) => updateState({ timeBasis: field });
   const setMaxColumns = (value: MemoMaxColumns) => updateState({ maxColumns: value });
+  const setFeedStyle = (feedStyle: MemoFeedStyle) => updateState({ feedStyle });
 
   return (
     <ViewContext.Provider
@@ -84,9 +91,11 @@ export function ViewProvider({ children, enabled = true }: { children: ReactNode
         orderByTimeAsc: activeState.orderByTimeAsc,
         timeBasis,
         maxColumns: activeState.maxColumns,
+        feedStyle: activeState.feedStyle,
         setOrderByTimeAsc,
         setTimeBasis,
         setMaxColumns,
+        setFeedStyle,
       }}
     >
       {children}

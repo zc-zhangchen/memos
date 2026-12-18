@@ -29,6 +29,9 @@ interface AppSidebarContextValue {
   setMemoDetail: (descriptor?: MemoDetailSidebarDescriptor) => void;
   mobileOpen: boolean;
   setMobileOpen: (open: boolean) => void;
+  desktopCollapsed: boolean;
+  setDesktopCollapsed: (collapsed: boolean) => void;
+  toggleDesktopCollapsed: () => void;
   closeMobileThen: (action: () => void) => void;
   completeMobileClose: (open: boolean) => void;
   quickFindOpen: boolean;
@@ -37,15 +40,59 @@ interface AppSidebarContextValue {
 
 const AppSidebarContext = createContext<AppSidebarContextValue | null>(null);
 
+const SIDEBAR_COLLAPSED_STORAGE_KEY = "memos-sidebar-collapsed";
+
+function readStoredSidebarCollapsed(): boolean {
+  try {
+    return window.localStorage.getItem(SIDEBAR_COLLAPSED_STORAGE_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
 export const AppSidebarProvider = ({ children }: { children: ReactNode }) => {
   const location = useLocation();
   const [attachmentSection, setAttachmentSection] = useState<AttachmentSection>("all");
   const [inboxFilter, setInboxFilter] = useState<InboxFilter>("all");
   const [memoDetail, setMemoDetailState] = useState<MemoDetailSidebarDescriptor>();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [desktopCollapsed, setDesktopCollapsedState] = useState<boolean>(readStoredSidebarCollapsed);
   const pendingMobileCloseActionRef = useRef<(() => void) | undefined>(undefined);
   const scheduledMobileCloseActionFrameRef = useRef<number | undefined>(undefined);
   const [quickFindOpen, setQuickFindOpen] = useState(false);
+
+  const setDesktopCollapsed = useCallback((collapsed: boolean) => {
+    setDesktopCollapsedState(collapsed);
+    try {
+      window.localStorage.setItem(SIDEBAR_COLLAPSED_STORAGE_KEY, collapsed ? "1" : "0");
+    } catch {
+      // Ignore storage errors.
+    }
+  }, []);
+
+  const toggleDesktopCollapsed = useCallback(() => {
+    setDesktopCollapsedState((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem(SIDEBAR_COLLAPSED_STORAGE_KEY, next ? "1" : "0");
+      } catch {
+        // Ignore storage errors.
+      }
+      return next;
+    });
+  }, []);
+
+  // Keyboard shortcut Ctrl+\ / Cmd+\ toggles the desktop sidebar cleanly.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key === "\\") {
+        event.preventDefault();
+        toggleDesktopCollapsed();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [toggleDesktopCollapsed]);
 
   useEffect(() => {
     pendingMobileCloseActionRef.current = undefined;
@@ -107,12 +154,27 @@ export const AppSidebarProvider = ({ children }: { children: ReactNode }) => {
       setMemoDetail,
       mobileOpen,
       setMobileOpen,
+      desktopCollapsed,
+      setDesktopCollapsed,
+      toggleDesktopCollapsed,
       closeMobileThen,
       completeMobileClose,
       quickFindOpen,
       setQuickFindOpen,
     }),
-    [attachmentSection, inboxFilter, memoDetail, setMemoDetail, mobileOpen, closeMobileThen, completeMobileClose, quickFindOpen],
+    [
+      attachmentSection,
+      inboxFilter,
+      memoDetail,
+      setMemoDetail,
+      mobileOpen,
+      desktopCollapsed,
+      setDesktopCollapsed,
+      toggleDesktopCollapsed,
+      closeMobileThen,
+      completeMobileClose,
+      quickFindOpen,
+    ],
   );
 
   return <AppSidebarContext.Provider value={value}>{children}</AppSidebarContext.Provider>;

@@ -261,6 +261,12 @@ message InstanceSetting {
     // Custom JavaScript injected into the web app.
     string additional_script = 8;
 
+    // Background music player configuration.
+    BgmSetting bgm_setting = 9;
+
+    // Opening dynamic visual effect configuration.
+    OpeningEffectSetting opening_effect_setting = 10;
+
     // CustomProfile is the instance branding.
     message CustomProfile {
       // The instance title.
@@ -271,6 +277,92 @@ message InstanceSetting {
 
       // The URL of the instance logo.
       string logo_url = 3;
+    }
+
+    // BgmPlayMode controls how background music tracks advance.
+    enum BgmPlayMode {
+      BGM_PLAY_MODE_UNSPECIFIED = 0;
+      RANDOM = 1;
+      SEQUENCE = 2;
+      SINGLE = 3;
+    }
+
+    // BgmTrack is a single playable track in the background music playlist.
+    message BgmTrack {
+      // Unique identifier for the track entry.
+      string id = 1;
+
+      // Display title of the track.
+      string title = 2;
+
+      // Artist or subtitle of the track.
+      string artist = 3;
+
+      // Audio stream URL (external URL or /file/attachments/{uid}/{filename}).
+      string audio_url = 4;
+
+      // Attachment UID when the audio file was uploaded directly in admin settings.
+      string audio_attachment_uid = 5;
+
+      // Cover artwork URL.
+      string cover_url = 6;
+
+      // Attachment UID when the cover image was uploaded directly in admin settings.
+      string cover_attachment_uid = 7;
+    }
+
+    // BgmSetting configures the instance-wide background music player.
+    message BgmSetting {
+      // Whether the background music player is enabled.
+      bool enabled = 1;
+
+      // Whether music softly fades in on the visitor's first interaction.
+      bool autoplay_on_interaction = 2;
+
+      // Default playback volume from 0.0 to 1.0.
+      float default_volume = 3;
+
+      // Default playback order mode.
+      BgmPlayMode default_play_mode = 4;
+
+      // Ordered list of tracks in the playlist.
+      repeated BgmTrack tracks = 5;
+    }
+
+    // OpeningEffectStyle selects the procedural canvas renderer for the opening effect.
+    enum OpeningEffectStyle {
+      OPENING_EFFECT_STYLE_UNSPECIFIED = 0;
+      AURORA = 1;
+      CONSTELLATION = 2;
+      ZEN_INK = 3;
+    }
+
+    // OpeningEffectMode selects how the opening effect is presented.
+    enum OpeningEffectMode {
+      OPENING_EFFECT_MODE_UNSPECIFIED = 0;
+      AMBIENT_HERO = 1;
+      SPLASH_GATE = 2;
+    }
+
+    // OpeningEffectSetting configures the procedural opening dynamic effect.
+    message OpeningEffectSetting {
+      // Whether the opening dynamic effect is enabled.
+      bool enabled = 1;
+
+      // Visual style of the opening effect.
+      OpeningEffectStyle style = 2;
+
+      // Presentation mode (inline ambient hero or first-visit splash gate).
+      OpeningEffectMode display_mode = 3;
+
+      // Primary headline displayed over the canvas. Falls back to custom_profile.title when empty.
+      string headline = 4;
+
+      // Cycling typewriter subtitle lines.
+      repeated string subtitles = 5;
+
+      // Optional monospace HUD caption beneath the subtitle.
+      string hud_label = 6;
     }
   }
 

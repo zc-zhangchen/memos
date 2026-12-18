@@ -19,6 +19,7 @@ import (
 	"github.com/usememos/memos/internal/httphandler"
 	"github.com/usememos/memos/internal/profile"
 	storepb "github.com/usememos/memos/proto/gen/store"
+	"github.com/usememos/memos/server/analytics"
 	"github.com/usememos/memos/server/api"
 	"github.com/usememos/memos/server/fileserver"
 	"github.com/usememos/memos/server/frontend"
@@ -47,8 +48,9 @@ type Server struct {
 	Store   *store.Store
 
 	handler    http.Handler
-	httpServer *http.Server
-	apiService *api.APIService
+	httpServer       *http.Server
+	apiService       *api.APIService
+	analyticsService *analytics.Service
 
 	// backgroundCancel stops the background jobs, and backgroundJobs waits for
 	// them, before the store closes.
@@ -106,6 +108,9 @@ func NewServer(ctx context.Context, profile *profile.Profile, store *store.Store
 	fileServerService.MemoExporter = apiService
 	fileServerService.RateLimiter = apiService.RateLimiter
 	fileServerService.RegisterRoutes(mux, apiHandler)
+	analyticsService := analytics.NewService(s.Profile, s.Store, s.Secret)
+	analyticsService.RegisterRoutes(mux)
+	s.analyticsService = analyticsService
 	// Preserve unclean-path routing without ServeMux's automatic redirects.
 	fallback := frontendService.Handler(apiHandler)
 	router := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -197,6 +202,9 @@ func (s *Server) Shutdown(ctx context.Context) {
 	s.closeLongLivedConnections()
 	s.shutdownHTTPServer(ctx)
 	s.apiService.CloseUploads()
+	if s.analyticsService != nil {
+		s.analyticsService.Close()
+	}
 	s.stopBackgroundJobs()
 
 	// Close database connection.

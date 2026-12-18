@@ -7,6 +7,7 @@ import IdentityLabel from "@/components/IdentityLabel";
 import MemosLogo from "@/components/MemosLogo";
 import SpaceIcon from "@/components/SpaceIcon";
 import UserAvatar from "@/components/UserAvatar";
+import { useInstance } from "@/contexts/InstanceContext";
 import { useSpaceContext } from "@/contexts/SpaceContext";
 import useCurrentUser from "@/hooks/useCurrentUser";
 import { useUser } from "@/hooks/useUserQueries";
@@ -95,6 +96,7 @@ function SpaceSwitcher({ className, size = "md" }: { className?: string; size?: 
   const t = useTranslate();
   const location = useLocation();
   const currentUser = useCurrentUser();
+  const { generalSetting } = useInstance();
   const { spaces, duplicateSpaceTitles, selectedSpace, selectedSpaceName, creatorUsername, isLoadingSpaces, isSpacesError, selectSpace } =
     useSpaceContext();
   const { data: otherCreator } = useUser(`users/${creatorUsername ?? ""}`, {
@@ -118,7 +120,7 @@ function SpaceSwitcher({ className, size = "md" }: { className?: string; size?: 
   // pages outside the collections.
   const placeLabel = atHome ? t("common.home") : currentUser && atExplore ? t("common.explore") : undefined;
   const showBrand = !placeLabel && !creatorUsername && !selectedSpaceName;
-  const triggerLabel = showBrand ? t("common.memos") : (placeLabel ?? contextLabel);
+  const triggerLabel = showBrand ? generalSetting.customProfile?.title || t("common.memos") : (placeLabel ?? contextLabel);
   const close = () => setOpen(false);
   // A Space the user is viewing without being a member of still has its row.
   const spaceRows = [

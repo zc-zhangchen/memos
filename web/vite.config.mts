@@ -65,6 +65,11 @@ export default defineConfig({
         xfwd: true,
         configure: answerBadGatewayWhenDown,
       },
+      "^/analytics": {
+        target: devProxyServer,
+        xfwd: true,
+        configure: answerBadGatewayWhenDown,
+      },
     },
   },
   resolve: {

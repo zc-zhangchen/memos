@@ -1,3 +1,5 @@
+import { Button, Tooltip } from "@usememos/ui";
+import { PanelLeftOpenIcon } from "lucide-react";
 import type { CSSProperties } from "react";
 import { useEffect, useRef } from "react";
 import { Navigate, Outlet, useLocation, useSearchParams } from "react-router-dom";
@@ -9,11 +11,13 @@ import AppSidebar, {
   SidebarResizeHandle,
   useSidebarWidth,
 } from "@/components/AppSidebar";
-import { AppSidebarProvider } from "@/contexts/AppSidebarContext";
+import { BgmPlayer } from "@/components/BgmPlayer";
+import { AppSidebarProvider, useAppSidebar } from "@/contexts/AppSidebarContext";
 import { GlobalMemoEditorProvider } from "@/contexts/GlobalMemoEditorContext";
 import { useInstance } from "@/contexts/InstanceContext";
 import { MemoFilterProvider, useMemoFilterContext } from "@/contexts/MemoFilterContext";
 import { SpaceProvider } from "@/contexts/SpaceContext";
+import { useRecordBlogVisit } from "@/hooks/useBlogAnalytics";
 import useCurrentUser from "@/hooks/useCurrentUser";
 import useMediaQuery from "@/hooks/useMediaQuery";
 import { cn } from "@/lib/utils";
@@ -52,6 +56,8 @@ const RootLayoutContent = () => {
   const md = useMediaQuery("md");
   const { profile } = useInstance();
   const { removeFilter } = useMemoFilterContext();
+  const { desktopCollapsed, setDesktopCollapsed } = useAppSidebar();
+  const t = useTranslate();
   const { pathname } = location;
   // The map fills the viewport and scrolls inside itself, so the document must not.
   const fullBleed = resolveCollectionRoute(pathname).pathname.toLowerCase() === ROUTES.MAP;
@@ -70,15 +76,17 @@ const RootLayoutContent = () => {
     prevPathnameRef.current = pathname;
   }, [pathname, searchParams, removeFilter]);
 
+  const isPrivateGated = shouldGatePrivateInstance({
+    isPrivateInstance: profile.accessMode !== InstanceAccessMode.PUBLIC,
+    isAuthenticated: !!currentUser,
+    pathname,
+  });
+
+  useRecordBlogVisit(pathname, !isPrivateGated);
+
   // Anonymous visitors to private instances may only reach share links. Treat an
   // unspecified mode as private so a partial or older response cannot expose content.
-  if (
-    shouldGatePrivateInstance({
-      isPrivateInstance: profile.accessMode !== InstanceAccessMode.PUBLIC,
-      isAuthenticated: !!currentUser,
-      pathname,
-    })
-  ) {
+  if (isPrivateGated) {
     const redirect = `${pathname}${location.search}${location.hash}`;
     return <Navigate to={buildAuthRoute({ redirect })} replace />;
   }
@@ -90,9 +98,9 @@ const RootLayoutContent = () => {
       style={{ [SIDEBAR_WIDTH_VAR]: `${sidebarWidth}px` } as CSSProperties}
     >
       <GlobalMemoEditorProvider container={shellRef}>
-        {md && (
+        {md && !desktopCollapsed && (
           <div className="fixed inset-y-0 start-0 z-30 w-(--app-sidebar-width) border-e border-mu-line/70">
-            <AppSidebar />
+            <AppSidebar showCollapseButton />
             <SidebarResizeHandle
               width={sidebarWidth}
               minWidth={minWidth}
@@ -102,10 +110,31 @@ const RootLayoutContent = () => {
             />
           </div>
         )}
+        {md && desktopCollapsed && (
+          <div className="fixed start-3 top-3 z-30">
+            <Tooltip.Provider>
+              <Tooltip.Root>
+                <Tooltip.Trigger
+                  render={
+                    <Button
+                      variant="neutral"
+                      size="sm"
+                      icon={<PanelLeftOpenIcon />}
+                      aria-label={t("blog.expand-sidebar")}
+                      onClick={() => setDesktopCollapsed(false)}
+                    />
+                  }
+                />
+                <Tooltip.Popup side="right">{t("blog.expand-sidebar")}</Tooltip.Popup>
+              </Tooltip.Root>
+            </Tooltip.Provider>
+          </div>
+        )}
         <MobileAppSidebar />
         <main
           className={cn(
-            "flex w-full min-w-0 flex-col items-center md:ps-(--app-sidebar-width)",
+            "flex w-full min-w-0 flex-col items-center transition-[padding] duration-200 ease-out motion-reduce:transition-none",
+            !desktopCollapsed && "md:ps-(--app-sidebar-width)",
             fullBleed ? "h-full min-h-0" : "min-h-full",
           )}
         >
@@ -114,6 +143,7 @@ const RootLayoutContent = () => {
           <Outlet />
         </main>
         <QuickFindDialog />
+        <BgmPlayer />
       </GlobalMemoEditorProvider>
     </div>
   );

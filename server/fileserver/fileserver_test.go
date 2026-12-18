@@ -1418,3 +1418,95 @@ func TestServeAttachmentFile_LocalIndexHTML(t *testing.T) {
 	require.Equal(t, "application/json", dirRec.Header().Get("Content-Type"))
 	require.JSONEq(t, `{"message":"attachment file not found"}`, dirRec.Body.String())
 }
+
+func TestServeAttachmentFile_BgmWhitelist(t *testing.T) {
+	ctx := context.Background()
+	svc, fs, stores, cleanup := newShareAttachmentTestServices(ctx, t)
+	defer cleanup()
+
+	admin, err := stores.CreateUser(ctx, &store.User{
+		Username: "bgm-admin",
+		Role:     store.RoleAdmin,
+		Email:    "bgm-admin@example.com",
+	})
+	require.NoError(t, err)
+	member, err := stores.CreateUser(ctx, &store.User{
+		Username: "bgm-member",
+		Role:     store.RoleUser,
+		Email:    "bgm-member@example.com",
+	})
+	require.NoError(t, err)
+	adminCtx := context.WithValue(ctx, auth.UserIDContextKey, admin.ID)
+
+	audioBytes := []byte("ID3-mock-bgm-audio-stream-content-1234567890")
+	bgmAttachment, err := svc.CreateAttachment(adminCtx, &apipb.CreateAttachmentRequest{Attachment: &apipb.Attachment{
+		Filename: "ambient.mp3",
+		Type:     "audio/mpeg",
+		Content:  audioBytes,
+	}})
+	require.NoError(t, err)
+	unreferenced, err := svc.CreateAttachment(adminCtx, &apipb.CreateAttachmentRequest{Attachment: &apipb.Attachment{
+		Filename: "private.mp3",
+		Type:     "audio/mpeg",
+		Content:  []byte("private-audio"),
+	}})
+	require.NoError(t, err)
+	bgmUID := strings.TrimPrefix(bgmAttachment.Name, "attachments/")
+
+	_, err = stores.UpsertInstanceSetting(ctx, &storepb.InstanceSetting{
+		Key: storepb.InstanceSettingKey_GENERAL,
+		Value: &storepb.InstanceSetting_GeneralSetting{GeneralSetting: &storepb.InstanceGeneralSetting{
+			BgmSetting: &storepb.InstanceBgmSetting{
+				Enabled: true,
+				Tracks: []*storepb.InstanceBgmTrack{
+					{
+						Id:                 "t1",
+						Title:              "Ambient",
+						AudioUrl:           fmt.Sprintf("/file/%s/%s", bgmAttachment.Name, bgmAttachment.Filename),
+						AudioAttachmentUid: bgmUID,
+					},
+				},
+			},
+		}},
+	})
+	require.NoError(t, err)
+
+	e := http.NewServeMux()
+	fs.RegisterRoutes(e, http.HandlerFunc(httphandler.NotFound))
+
+	// Public instance: anonymous visitor can stream the referenced BGM audio with Range support.
+	req := httptest.NewRequest(http.MethodGet, fmt.Sprintf("/file/%s/%s", bgmAttachment.Name, bgmAttachment.Filename), nil)
+	req.Header.Set("Range", "bytes=0-9")
+	rec := httptest.NewRecorder()
+	e.ServeHTTP(rec, req)
+	require.Equal(t, http.StatusPartialContent, rec.Code)
+	require.Equal(t, audioBytes[:10], rec.Body.Bytes())
+	require.Equal(t, publicAttachmentCacheControl, rec.Header().Get("Cache-Control"))
+
+	// Unreferenced unlinked attachment remains forbidden to anonymous visitors.
+	privRec := httptest.NewRecorder()
+	e.ServeHTTP(privRec, httptest.NewRequest(http.MethodGet, fmt.Sprintf("/file/%s/%s", unreferenced.Name, unreferenced.Filename), nil))
+	require.Equal(t, http.StatusUnauthorized, privRec.Code)
+
+	// Private instance: anonymous visitor is denied, while a signed-in member can play the BGM track.
+	_, err = stores.UpsertInstanceSetting(ctx, &storepb.InstanceSetting{
+		Key: storepb.InstanceSettingKey_ACCESS,
+		Value: &storepb.InstanceSetting_AccessSetting{AccessSetting: &storepb.InstanceAccessSetting{
+			AccessMode: storepb.InstanceAccessMode_INSTANCE_ACCESS_MODE_PRIVATE,
+		}},
+	})
+	require.NoError(t, err)
+
+	anonPrivateRec := httptest.NewRecorder()
+	e.ServeHTTP(anonPrivateRec, httptest.NewRequest(http.MethodGet, fmt.Sprintf("/file/%s/%s", bgmAttachment.Name, bgmAttachment.Filename), nil))
+	require.Equal(t, http.StatusUnauthorized, anonPrivateRec.Code)
+
+	token, _, err := auth.GenerateAccessTokenV2(member.ID, member.Username, string(member.Role), string(member.RowStatus), member.PasswordHash, []byte(svc.Secret))
+	require.NoError(t, err)
+	memberReq := httptest.NewRequest(http.MethodGet, fmt.Sprintf("/file/%s/%s", bgmAttachment.Name, bgmAttachment.Filename), nil)
+	memberReq.Header.Set("Authorization", "Bearer "+token)
+	memberRec := httptest.NewRecorder()
+	e.ServeHTTP(memberRec, memberReq)
+	require.Equal(t, http.StatusOK, memberRec.Code)
+	require.Equal(t, audioBytes, memberRec.Body.Bytes())
+}

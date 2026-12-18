@@ -50,7 +50,7 @@ const GONE_STATUSES = new Set([401, 403, 404, 410]);
 const INDEX_URL = "/index.html";
 
 /** Paths the app shell must never answer: they belong to the server. */
-const SERVER_PREFIXES = ["/api", "/memos.api", "/file", "/mcp", "/healthz", "/.well-known"];
+const SERVER_PREFIXES = ["/api", "/memos.api", "/file", "/mcp", "/healthz", "/.well-known", "/analytics"];
 const SERVER_PATHS = new Set(["/robots.txt", "/sitemap.xml", "/sw.js"]);
 
 const isServerPath = (pathname: string) =>
@@ -178,6 +178,8 @@ worker.addEventListener("fetch", (event) => {
     return;
   }
   if (!isServerPath(url.pathname)) {
+    // Let media range requests and /bgm/ audio streams go directly to the server.
+    if (request.headers.has("range") || url.pathname.startsWith("/bgm/")) return;
     // The few files beside the app at the root: icons and the manifest. The page asks for
     // them with a version in the query, which is not part of what was stored.
     event.respondWith(caches.match(request, { cacheName: SHELL_CACHE, ignoreSearch: true }).then((cached) => cached ?? fetch(request)));

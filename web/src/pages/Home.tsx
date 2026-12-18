@@ -1,4 +1,6 @@
 import { useMemo, useRef } from "react";
+import BlogCategoryBar from "@/components/BlogCategoryBar";
+import BlogPostCard from "@/components/BlogPostCard";
 import { MemoEditor } from "@/components/MemoEditor";
 import { deriveDefaultCreateTimeFromFilters } from "@/components/MemoEditor/edit/utils/deriveDefaultCreateTime";
 import MemoView from "@/components/MemoView";
@@ -9,6 +11,7 @@ import { useGlobalMemoEditor } from "@/contexts/GlobalMemoEditorContext";
 import { useMemoFilterContext } from "@/contexts/MemoFilterContext";
 import { NewMemoProvider } from "@/contexts/NewMemoContext";
 import { useSpaceContext } from "@/contexts/SpaceContext";
+import { useView } from "@/contexts/ViewContext";
 import { useMemoFilters, useMemoSorting } from "@/hooks";
 import useCurrentUser from "@/hooks/useCurrentUser";
 import { useMemoSuggestions } from "@/hooks/useMemoSuggestions";
@@ -24,6 +27,7 @@ const Home = () => {
   const { claimHomeAutoFocus } = useGlobalMemoEditor();
   const { filters } = useMemoFilterContext();
   const { memoFilter: contextFilter, selectedSpaceName, creatorUsername } = useSpaceContext();
+  const { feedStyle } = useView();
   const defaultCreateTime = useMemo(() => deriveDefaultCreateTimeFromFilters(filters), [filters]);
 
   const memoFilter = useMemoFilters({
@@ -57,17 +61,22 @@ const Home = () => {
       />
       <NewMemoProvider>
         <PagedMemoList
-          renderer={(memo: Memo, { compact }) => (
-            <MemoView
-              key={getMemoKey(memo)}
-              memo={memo}
-              showCreator={!creatorUsername}
-              showVisibility
-              showPinned={honorPinned}
-              showSpace={!selectedSpaceName}
-              compact={compact}
-            />
-          )}
+          renderHeader={() => <BlogCategoryBar />}
+          renderer={(memo: Memo, { compact }) =>
+            feedStyle === "blog" ? (
+              <BlogPostCard key={getMemoKey(memo)} memo={memo} showPinned={honorPinned} />
+            ) : (
+              <MemoView
+                key={getMemoKey(memo)}
+                memo={memo}
+                showCreator={!creatorUsername}
+                showVisibility
+                showPinned={honorPinned}
+                showSpace={!selectedSpaceName}
+                compact={compact}
+              />
+            )
+          }
           listSort={listSort}
           orderBy={orderBy}
           filter={memoFilter}

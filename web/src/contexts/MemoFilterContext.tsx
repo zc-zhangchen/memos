@@ -4,6 +4,8 @@ import { useLocation, useSearchParams } from "react-router-dom";
 
 export type FilterFactor =
   | "tagSearch"
+  | "categoryPrefix"
+  | "archivePeriod"
   | "visibility"
   | "contentSearch"
   | "celSearch"

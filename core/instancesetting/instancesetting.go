@@ -7,6 +7,7 @@
 package instancesetting
 
 import (
+	"math"
 	"strings"
 
 	"github.com/pkg/errors"
@@ -37,6 +38,12 @@ func ValidateUpdate(setting, existing *storepb.InstanceSetting) error {
 		}
 		if general.WeekStartDayOffset < -1 || general.WeekStartDayOffset > 6 {
 			return errors.New("week_start_day_offset must be between -1 and 6")
+		}
+		if err := validateBgmSetting(general.GetBgmSetting()); err != nil {
+			return err
+		}
+		if err := validateOpeningEffectSetting(general.GetOpeningEffectSetting()); err != nil {
+			return err
 		}
 	case storepb.InstanceSettingKey_STORAGE:
 		if setting.GetStorageSetting() == nil {
@@ -158,6 +165,82 @@ func validateNotificationSetting(setting *storepb.InstanceNotificationSetting) e
 	}
 	if email.UseTls && email.UseSsl {
 		return errors.New("notification email cannot enable both use_tls and use_ssl")
+	}
+	return nil
+}
+
+const (
+	maxBgmTracks             = 200
+	maxOpeningEffectSubLines = 20
+)
+
+func isSafeMediaURL(raw string) bool {
+	trimmed := strings.TrimSpace(raw)
+	if trimmed == "" {
+		return true
+	}
+	if strings.HasPrefix(trimmed, "https://") || strings.HasPrefix(trimmed, "http://") {
+		return true
+	}
+	return strings.HasPrefix(trimmed, "/") && !strings.HasPrefix(trimmed, "//")
+}
+
+func validateBgmSetting(bgm *storepb.InstanceBgmSetting) error {
+	if bgm == nil {
+		return nil
+	}
+	if math.IsNaN(float64(bgm.DefaultVolume)) || math.IsInf(float64(bgm.DefaultVolume), 0) || bgm.DefaultVolume < 0 || bgm.DefaultVolume > 1 {
+		return errors.New("bgm_setting.default_volume must be between 0 and 1")
+	}
+	switch bgm.DefaultPlayMode {
+	case storepb.InstanceBgmPlayMode_INSTANCE_BGM_PLAY_MODE_UNSPECIFIED,
+		storepb.InstanceBgmPlayMode_INSTANCE_BGM_PLAY_MODE_RANDOM,
+		storepb.InstanceBgmPlayMode_INSTANCE_BGM_PLAY_MODE_SEQUENCE,
+		storepb.InstanceBgmPlayMode_INSTANCE_BGM_PLAY_MODE_SINGLE:
+	default:
+		return errors.Errorf("unsupported bgm_setting.default_play_mode %v", bgm.DefaultPlayMode)
+	}
+	if len(bgm.Tracks) > maxBgmTracks {
+		return errors.Errorf("bgm_setting.tracks cannot exceed %d entries", maxBgmTracks)
+	}
+	for i, track := range bgm.Tracks {
+		if track == nil {
+			return errors.Errorf("bgm_setting.tracks[%d] is required", i)
+		}
+		if strings.TrimSpace(track.AudioUrl) == "" && strings.TrimSpace(track.AudioAttachmentUid) == "" {
+			return errors.Errorf("bgm_setting.tracks[%d] requires audio_url or audio_attachment_uid", i)
+		}
+		if !isSafeMediaURL(track.AudioUrl) {
+			return errors.Errorf("bgm_setting.tracks[%d].audio_url must use http://, https://, or a relative / path", i)
+		}
+		if !isSafeMediaURL(track.CoverUrl) {
+			return errors.Errorf("bgm_setting.tracks[%d].cover_url must use http://, https://, or a relative / path", i)
+		}
+	}
+	return nil
+}
+
+func validateOpeningEffectSetting(effect *storepb.InstanceOpeningEffectSetting) error {
+	if effect == nil {
+		return nil
+	}
+	switch effect.Style {
+	case storepb.InstanceOpeningEffectStyle_INSTANCE_OPENING_EFFECT_STYLE_UNSPECIFIED,
+		storepb.InstanceOpeningEffectStyle_INSTANCE_OPENING_EFFECT_STYLE_AURORA,
+		storepb.InstanceOpeningEffectStyle_INSTANCE_OPENING_EFFECT_STYLE_CONSTELLATION,
+		storepb.InstanceOpeningEffectStyle_INSTANCE_OPENING_EFFECT_STYLE_ZEN_INK:
+	default:
+		return errors.Errorf("unsupported opening_effect_setting.style %v", effect.Style)
+	}
+	switch effect.DisplayMode {
+	case storepb.InstanceOpeningEffectMode_INSTANCE_OPENING_EFFECT_MODE_UNSPECIFIED,
+		storepb.InstanceOpeningEffectMode_INSTANCE_OPENING_EFFECT_MODE_AMBIENT_HERO,
+		storepb.InstanceOpeningEffectMode_INSTANCE_OPENING_EFFECT_MODE_SPLASH_GATE:
+	default:
+		return errors.Errorf("unsupported opening_effect_setting.display_mode %v", effect.DisplayMode)
+	}
+	if len(effect.Subtitles) > maxOpeningEffectSubLines {
+		return errors.Errorf("opening_effect_setting.subtitles cannot exceed %d lines", maxOpeningEffectSubLines)
 	}
 	return nil
 }

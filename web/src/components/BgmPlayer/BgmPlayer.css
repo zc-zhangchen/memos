@@ -1,0 +1,72 @@
+@keyframes bgm-disc-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.bgm-disc-shell {
+  --bgm-beat: 1;
+  --bgm-beat-glow: 0.22;
+}
+
+.bgm-disc-core {
+  transform: scale(var(--bgm-beat));
+  transition: transform 80ms linear;
+  box-shadow:
+    0 10px 28px -8px color-mix(in oklch, var(--mu-primary) 45%, transparent),
+    0 0 calc(20px * var(--bgm-beat-glow)) color-mix(in oklch, oklch(0.68 0.2 280) calc(var(--bgm-beat-glow) * 100%), transparent);
+}
+
+.bgm-disc-spin {
+  animation: bgm-disc-spin 16s linear infinite;
+  animation-play-state: paused;
+}
+
+.bgm-disc-spin[data-playing="true"] {
+  animation-play-state: running;
+}
+
+[data-fx-idle="true"] .bgm-disc-spin {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bgm-disc-spin {
+    animation: none;
+  }
+  .bgm-disc-core {
+    transform: none;
+  }
+}
+
+.bgm-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--mu-text-secondary) 26%, transparent);
+  cursor: pointer;
+}
+
+.bgm-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--mu-primary);
+  border: 2px solid var(--mu-surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+.bgm-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--mu-primary);
+  border: 2px solid var(--mu-surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}

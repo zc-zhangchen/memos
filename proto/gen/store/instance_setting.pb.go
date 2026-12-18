@@ -104,6 +104,159 @@ func (InstanceSettingKey) EnumDescriptor() ([]byte, []int) {
 	return file_store_instance_setting_proto_rawDescGZIP(), []int{0}
 }
 
+type InstanceBgmPlayMode int32
+
+const (
+	InstanceBgmPlayMode_INSTANCE_BGM_PLAY_MODE_UNSPECIFIED InstanceBgmPlayMode = 0
+	InstanceBgmPlayMode_INSTANCE_BGM_PLAY_MODE_RANDOM      InstanceBgmPlayMode = 1
+	InstanceBgmPlayMode_INSTANCE_BGM_PLAY_MODE_SEQUENCE    InstanceBgmPlayMode = 2
+	InstanceBgmPlayMode_INSTANCE_BGM_PLAY_MODE_SINGLE      InstanceBgmPlayMode = 3
+)
+
+// Enum value maps for InstanceBgmPlayMode.
+var (
+	InstanceBgmPlayMode_name = map[int32]string{
+		0: "INSTANCE_BGM_PLAY_MODE_UNSPECIFIED",
+		1: "INSTANCE_BGM_PLAY_MODE_RANDOM",
+		2: "INSTANCE_BGM_PLAY_MODE_SEQUENCE",
+		3: "INSTANCE_BGM_PLAY_MODE_SINGLE",
+	}
+	InstanceBgmPlayMode_value = map[string]int32{
+		"INSTANCE_BGM_PLAY_MODE_UNSPECIFIED": 0,
+		"INSTANCE_BGM_PLAY_MODE_RANDOM":      1,
+		"INSTANCE_BGM_PLAY_MODE_SEQUENCE":    2,
+		"INSTANCE_BGM_PLAY_MODE_SINGLE":      3,
+	}
+)
+
+func (x InstanceBgmPlayMode) Enum() *InstanceBgmPlayMode {
+	p := new(InstanceBgmPlayMode)
+	*p = x
+	return p
+}
+
+func (x InstanceBgmPlayMode) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (InstanceBgmPlayMode) Descriptor() protoreflect.EnumDescriptor {
+	return file_store_instance_setting_proto_enumTypes[1].Descriptor()
+}
+
+func (InstanceBgmPlayMode) Type() protoreflect.EnumType {
+	return &file_store_instance_setting_proto_enumTypes[1]
+}
+
+func (x InstanceBgmPlayMode) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use InstanceBgmPlayMode.Descriptor instead.
+func (InstanceBgmPlayMode) EnumDescriptor() ([]byte, []int) {
+	return file_store_instance_setting_proto_rawDescGZIP(), []int{1}
+}
+
+type InstanceOpeningEffectStyle int32
+
+const (
+	InstanceOpeningEffectStyle_INSTANCE_OPENING_EFFECT_STYLE_UNSPECIFIED   InstanceOpeningEffectStyle = 0
+	InstanceOpeningEffectStyle_INSTANCE_OPENING_EFFECT_STYLE_AURORA        InstanceOpeningEffectStyle = 1
+	InstanceOpeningEffectStyle_INSTANCE_OPENING_EFFECT_STYLE_CONSTELLATION InstanceOpeningEffectStyle = 2
+	InstanceOpeningEffectStyle_INSTANCE_OPENING_EFFECT_STYLE_ZEN_INK       InstanceOpeningEffectStyle = 3
+)
+
+// Enum value maps for InstanceOpeningEffectStyle.
+var (
+	InstanceOpeningEffectStyle_name = map[int32]string{
+		0: "INSTANCE_OPENING_EFFECT_STYLE_UNSPECIFIED",
+		1: "INSTANCE_OPENING_EFFECT_STYLE_AURORA",
+		2: "INSTANCE_OPENING_EFFECT_STYLE_CONSTELLATION",
+		3: "INSTANCE_OPENING_EFFECT_STYLE_ZEN_INK",
+	}
+	InstanceOpeningEffectStyle_value = map[string]int32{
+		"INSTANCE_OPENING_EFFECT_STYLE_UNSPECIFIED":   0,
+		"INSTANCE_OPENING_EFFECT_STYLE_AURORA":        1,
+		"INSTANCE_OPENING_EFFECT_STYLE_CONSTELLATION": 2,
+		"INSTANCE_OPENING_EFFECT_STYLE_ZEN_INK":       3,
+	}
+)
+
+func (x InstanceOpeningEffectStyle) Enum() *InstanceOpeningEffectStyle {
+	p := new(InstanceOpeningEffectStyle)
+	*p = x
+	return p
+}
+
+func (x InstanceOpeningEffectStyle) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (InstanceOpeningEffectStyle) Descriptor() protoreflect.EnumDescriptor {
+	return file_store_instance_setting_proto_enumTypes[2].Descriptor()
+}
+
+func (InstanceOpeningEffectStyle) Type() protoreflect.EnumType {
+	return &file_store_instance_setting_proto_enumTypes[2]
+}
+
+func (x InstanceOpeningEffectStyle) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use InstanceOpeningEffectStyle.Descriptor instead.
+func (InstanceOpeningEffectStyle) EnumDescriptor() ([]byte, []int) {
+	return file_store_instance_setting_proto_rawDescGZIP(), []int{2}
+}
+
+type InstanceOpeningEffectMode int32
+
+const (
+	InstanceOpeningEffectMode_INSTANCE_OPENING_EFFECT_MODE_UNSPECIFIED  InstanceOpeningEffectMode = 0
+	InstanceOpeningEffectMode_INSTANCE_OPENING_EFFECT_MODE_AMBIENT_HERO InstanceOpeningEffectMode = 1
+	InstanceOpeningEffectMode_INSTANCE_OPENING_EFFECT_MODE_SPLASH_GATE  InstanceOpeningEffectMode = 2
+)
+
+// Enum value maps for InstanceOpeningEffectMode.
+var (
+	InstanceOpeningEffectMode_name = map[int32]string{
+		0: "INSTANCE_OPENING_EFFECT_MODE_UNSPECIFIED",
+		1: "INSTANCE_OPENING_EFFECT_MODE_AMBIENT_HERO",
+		2: "INSTANCE_OPENING_EFFECT_MODE_SPLASH_GATE",
+	}
+	InstanceOpeningEffectMode_value = map[string]int32{
+		"INSTANCE_OPENING_EFFECT_MODE_UNSPECIFIED":  0,
+		"INSTANCE_OPENING_EFFECT_MODE_AMBIENT_HERO": 1,
+		"INSTANCE_OPENING_EFFECT_MODE_SPLASH_GATE":  2,
+	}
+)
+
+func (x InstanceOpeningEffectMode) Enum() *InstanceOpeningEffectMode {
+	p := new(InstanceOpeningEffectMode)
+	*p = x
+	return p
+}
+
+func (x InstanceOpeningEffectMode) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (InstanceOpeningEffectMode) Descriptor() protoreflect.EnumDescriptor {
+	return file_store_instance_setting_proto_enumTypes[3].Descriptor()
+}
+
+func (InstanceOpeningEffectMode) Type() protoreflect.EnumType {
+	return &file_store_instance_setting_proto_enumTypes[3]
+}
+
+func (x InstanceOpeningEffectMode) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use InstanceOpeningEffectMode.Descriptor instead.
+func (InstanceOpeningEffectMode) EnumDescriptor() ([]byte, []int) {
+	return file_store_instance_setting_proto_rawDescGZIP(), []int{3}
+}
+
 type StorageType int32
 
 const (
@@ -143,11 +296,11 @@ func (x StorageType) String() string {
 }
 
 func (StorageType) Descriptor() protoreflect.EnumDescriptor {
-	return file_store_instance_setting_proto_enumTypes[1].Descriptor()
+	return file_store_instance_setting_proto_enumTypes[4].Descriptor()
 }
 
 func (StorageType) Type() protoreflect.EnumType {
-	return &file_store_instance_setting_proto_enumTypes[1]
+	return &file_store_instance_setting_proto_enumTypes[4]
 }
 
 func (x StorageType) Number() protoreflect.EnumNumber {
@@ -156,7 +309,7 @@ func (x StorageType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use StorageType.Descriptor instead.
 func (StorageType) EnumDescriptor() ([]byte, []int) {
-	return file_store_instance_setting_proto_rawDescGZIP(), []int{1}
+	return file_store_instance_setting_proto_rawDescGZIP(), []int{4}
 }
 
 // AIProviderType is the service a provider connects to. The numbers match the
@@ -214,11 +367,11 @@ func (x AIProviderType) String() string {
 }
 
 func (AIProviderType) Descriptor() protoreflect.EnumDescriptor {
-	return file_store_instance_setting_proto_enumTypes[2].Descriptor()
+	return file_store_instance_setting_proto_enumTypes[5].Descriptor()
 }
 
 func (AIProviderType) Type() protoreflect.EnumType {
-	return &file_store_instance_setting_proto_enumTypes[2]
+	return &file_store_instance_setting_proto_enumTypes[5]
 }
 
 func (x AIProviderType) Number() protoreflect.EnumNumber {
@@ -227,7 +380,7 @@ func (x AIProviderType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use AIProviderType.Descriptor instead.
 func (AIProviderType) EnumDescriptor() ([]byte, []int) {
-	return file_store_instance_setting_proto_rawDescGZIP(), []int{2}
+	return file_store_instance_setting_proto_rawDescGZIP(), []int{5}
 }
 
 type InstanceAccessMode int32
@@ -263,11 +416,11 @@ func (x InstanceAccessMode) String() string {
 }
 
 func (InstanceAccessMode) Descriptor() protoreflect.EnumDescriptor {
-	return file_store_instance_setting_proto_enumTypes[3].Descriptor()
+	return file_store_instance_setting_proto_enumTypes[6].Descriptor()
 }
 
 func (InstanceAccessMode) Type() protoreflect.EnumType {
-	return &file_store_instance_setting_proto_enumTypes[3]
+	return &file_store_instance_setting_proto_enumTypes[6]
 }
 
 func (x InstanceAccessMode) Number() protoreflect.EnumNumber {
@@ -276,7 +429,7 @@ func (x InstanceAccessMode) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use InstanceAccessMode.Descriptor instead.
 func (InstanceAccessMode) EnumDescriptor() ([]byte, []int) {
-	return file_store_instance_setting_proto_rawDescGZIP(), []int{3}
+	return file_store_instance_setting_proto_rawDescGZIP(), []int{6}
 }
 
 // Legacy storage type enum retained for compatibility with existing settings.
@@ -319,11 +472,11 @@ func (x InstanceStorageSetting_StorageType) String() string {
 }
 
 func (InstanceStorageSetting_StorageType) Descriptor() protoreflect.EnumDescriptor {
-	return file_store_instance_setting_proto_enumTypes[4].Descriptor()
+	return file_store_instance_setting_proto_enumTypes[7].Descriptor()
 }
 
 func (InstanceStorageSetting_StorageType) Type() protoreflect.EnumType {
-	return &file_store_instance_setting_proto_enumTypes[4]
+	return &file_store_instance_setting_proto_enumTypes[7]
 }
 
 func (x InstanceStorageSetting_StorageType) Number() protoreflect.EnumNumber {
@@ -332,7 +485,7 @@ func (x InstanceStorageSetting_StorageType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use InstanceStorageSetting_StorageType.Descriptor instead.
 func (InstanceStorageSetting_StorageType) EnumDescriptor() ([]byte, []int) {
-	return file_store_instance_setting_proto_rawDescGZIP(), []int{5, 0}
+	return file_store_instance_setting_proto_rawDescGZIP(), []int{8, 0}
 }
 
 type InstanceSetting struct {
@@ -605,8 +758,12 @@ type InstanceGeneralSetting struct {
 	DisallowChangeUsername bool `protobuf:"varint,7,opt,name=disallow_change_username,json=disallowChangeUsername,proto3" json:"disallow_change_username,omitempty"`
 	// disallow_change_nickname disallows changing nickname.
 	DisallowChangeNickname bool `protobuf:"varint,8,opt,name=disallow_change_nickname,json=disallowChangeNickname,proto3" json:"disallow_change_nickname,omitempty"`
-	unknownFields          protoimpl.UnknownFields
-	sizeCache              protoimpl.SizeCache
+	// bgm_setting configures the instance background music player.
+	BgmSetting *InstanceBgmSetting `protobuf:"bytes,9,opt,name=bgm_setting,json=bgmSetting,proto3" json:"bgm_setting,omitempty"`
+	// opening_effect_setting configures the procedural opening dynamic effect.
+	OpeningEffectSetting *InstanceOpeningEffectSetting `protobuf:"bytes,10,opt,name=opening_effect_setting,json=openingEffectSetting,proto3" json:"opening_effect_setting,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
 }
 
 func (x *InstanceGeneralSetting) Reset() {
@@ -695,6 +852,20 @@ func (x *InstanceGeneralSetting) GetDisallowChangeNickname() bool {
 	return false
 }
 
+func (x *InstanceGeneralSetting) GetBgmSetting() *InstanceBgmSetting {
+	if x != nil {
+		return x.BgmSetting
+	}
+	return nil
+}
+
+func (x *InstanceGeneralSetting) GetOpeningEffectSetting() *InstanceOpeningEffectSetting {
+	if x != nil {
+		return x.OpeningEffectSetting
+	}
+	return nil
+}
+
 type InstanceCustomProfile struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Title         string                 `protobuf:"bytes,1,opt,name=title,proto3" json:"title,omitempty"`
@@ -755,6 +926,258 @@ func (x *InstanceCustomProfile) GetLogoUrl() string {
 	return ""
 }
 
+type InstanceBgmTrack struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	Id                 string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Title              string                 `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
+	Artist             string                 `protobuf:"bytes,3,opt,name=artist,proto3" json:"artist,omitempty"`
+	AudioUrl           string                 `protobuf:"bytes,4,opt,name=audio_url,json=audioUrl,proto3" json:"audio_url,omitempty"`
+	AudioAttachmentUid string                 `protobuf:"bytes,5,opt,name=audio_attachment_uid,json=audioAttachmentUid,proto3" json:"audio_attachment_uid,omitempty"`
+	CoverUrl           string                 `protobuf:"bytes,6,opt,name=cover_url,json=coverUrl,proto3" json:"cover_url,omitempty"`
+	CoverAttachmentUid string                 `protobuf:"bytes,7,opt,name=cover_attachment_uid,json=coverAttachmentUid,proto3" json:"cover_attachment_uid,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *InstanceBgmTrack) Reset() {
+	*x = InstanceBgmTrack{}
+	mi := &file_store_instance_setting_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *InstanceBgmTrack) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*InstanceBgmTrack) ProtoMessage() {}
+
+func (x *InstanceBgmTrack) ProtoReflect() protoreflect.Message {
+	mi := &file_store_instance_setting_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use InstanceBgmTrack.ProtoReflect.Descriptor instead.
+func (*InstanceBgmTrack) Descriptor() ([]byte, []int) {
+	return file_store_instance_setting_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *InstanceBgmTrack) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *InstanceBgmTrack) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *InstanceBgmTrack) GetArtist() string {
+	if x != nil {
+		return x.Artist
+	}
+	return ""
+}
+
+func (x *InstanceBgmTrack) GetAudioUrl() string {
+	if x != nil {
+		return x.AudioUrl
+	}
+	return ""
+}
+
+func (x *InstanceBgmTrack) GetAudioAttachmentUid() string {
+	if x != nil {
+		return x.AudioAttachmentUid
+	}
+	return ""
+}
+
+func (x *InstanceBgmTrack) GetCoverUrl() string {
+	if x != nil {
+		return x.CoverUrl
+	}
+	return ""
+}
+
+func (x *InstanceBgmTrack) GetCoverAttachmentUid() string {
+	if x != nil {
+		return x.CoverAttachmentUid
+	}
+	return ""
+}
+
+type InstanceBgmSetting struct {
+	state                 protoimpl.MessageState `protogen:"open.v1"`
+	Enabled               bool                   `protobuf:"varint,1,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	AutoplayOnInteraction bool                   `protobuf:"varint,2,opt,name=autoplay_on_interaction,json=autoplayOnInteraction,proto3" json:"autoplay_on_interaction,omitempty"`
+	DefaultVolume         float32                `protobuf:"fixed32,3,opt,name=default_volume,json=defaultVolume,proto3" json:"default_volume,omitempty"`
+	DefaultPlayMode       InstanceBgmPlayMode    `protobuf:"varint,4,opt,name=default_play_mode,json=defaultPlayMode,proto3,enum=memos.store.InstanceBgmPlayMode" json:"default_play_mode,omitempty"`
+	Tracks                []*InstanceBgmTrack    `protobuf:"bytes,5,rep,name=tracks,proto3" json:"tracks,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
+}
+
+func (x *InstanceBgmSetting) Reset() {
+	*x = InstanceBgmSetting{}
+	mi := &file_store_instance_setting_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *InstanceBgmSetting) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*InstanceBgmSetting) ProtoMessage() {}
+
+func (x *InstanceBgmSetting) ProtoReflect() protoreflect.Message {
+	mi := &file_store_instance_setting_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use InstanceBgmSetting.ProtoReflect.Descriptor instead.
+func (*InstanceBgmSetting) Descriptor() ([]byte, []int) {
+	return file_store_instance_setting_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *InstanceBgmSetting) GetEnabled() bool {
+	if x != nil {
+		return x.Enabled
+	}
+	return false
+}
+
+func (x *InstanceBgmSetting) GetAutoplayOnInteraction() bool {
+	if x != nil {
+		return x.AutoplayOnInteraction
+	}
+	return false
+}
+
+func (x *InstanceBgmSetting) GetDefaultVolume() float32 {
+	if x != nil {
+		return x.DefaultVolume
+	}
+	return 0
+}
+
+func (x *InstanceBgmSetting) GetDefaultPlayMode() InstanceBgmPlayMode {
+	if x != nil {
+		return x.DefaultPlayMode
+	}
+	return InstanceBgmPlayMode_INSTANCE_BGM_PLAY_MODE_UNSPECIFIED
+}
+
+func (x *InstanceBgmSetting) GetTracks() []*InstanceBgmTrack {
+	if x != nil {
+		return x.Tracks
+	}
+	return nil
+}
+
+type InstanceOpeningEffectSetting struct {
+	state         protoimpl.MessageState     `protogen:"open.v1"`
+	Enabled       bool                       `protobuf:"varint,1,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	Style         InstanceOpeningEffectStyle `protobuf:"varint,2,opt,name=style,proto3,enum=memos.store.InstanceOpeningEffectStyle" json:"style,omitempty"`
+	DisplayMode   InstanceOpeningEffectMode  `protobuf:"varint,3,opt,name=display_mode,json=displayMode,proto3,enum=memos.store.InstanceOpeningEffectMode" json:"display_mode,omitempty"`
+	Headline      string                     `protobuf:"bytes,4,opt,name=headline,proto3" json:"headline,omitempty"`
+	Subtitles     []string                   `protobuf:"bytes,5,rep,name=subtitles,proto3" json:"subtitles,omitempty"`
+	HudLabel      string                     `protobuf:"bytes,6,opt,name=hud_label,json=hudLabel,proto3" json:"hud_label,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *InstanceOpeningEffectSetting) Reset() {
+	*x = InstanceOpeningEffectSetting{}
+	mi := &file_store_instance_setting_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *InstanceOpeningEffectSetting) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*InstanceOpeningEffectSetting) ProtoMessage() {}
+
+func (x *InstanceOpeningEffectSetting) ProtoReflect() protoreflect.Message {
+	mi := &file_store_instance_setting_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use InstanceOpeningEffectSetting.ProtoReflect.Descriptor instead.
+func (*InstanceOpeningEffectSetting) Descriptor() ([]byte, []int) {
+	return file_store_instance_setting_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *InstanceOpeningEffectSetting) GetEnabled() bool {
+	if x != nil {
+		return x.Enabled
+	}
+	return false
+}
+
+func (x *InstanceOpeningEffectSetting) GetStyle() InstanceOpeningEffectStyle {
+	if x != nil {
+		return x.Style
+	}
+	return InstanceOpeningEffectStyle_INSTANCE_OPENING_EFFECT_STYLE_UNSPECIFIED
+}
+
+func (x *InstanceOpeningEffectSetting) GetDisplayMode() InstanceOpeningEffectMode {
+	if x != nil {
+		return x.DisplayMode
+	}
+	return InstanceOpeningEffectMode_INSTANCE_OPENING_EFFECT_MODE_UNSPECIFIED
+}
+
+func (x *InstanceOpeningEffectSetting) GetHeadline() string {
+	if x != nil {
+		return x.Headline
+	}
+	return ""
+}
+
+func (x *InstanceOpeningEffectSetting) GetSubtitles() []string {
+	if x != nil {
+		return x.Subtitles
+	}
+	return nil
+}
+
+func (x *InstanceOpeningEffectSetting) GetHudLabel() string {
+	if x != nil {
+		return x.HudLabel
+	}
+	return ""
+}
+
 // Storage is a configured attachment storage instance.
 type Storage struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -773,7 +1196,7 @@ type Storage struct {
 
 func (x *Storage) Reset() {
 	*x = Storage{}
-	mi := &file_store_instance_setting_proto_msgTypes[4]
+	mi := &file_store_instance_setting_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -785,7 +1208,7 @@ func (x *Storage) String() string {
 func (*Storage) ProtoMessage() {}
 
 func (x *Storage) ProtoReflect() protoreflect.Message {
-	mi := &file_store_instance_setting_proto_msgTypes[4]
+	mi := &file_store_instance_setting_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -798,7 +1221,7 @@ func (x *Storage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Storage.ProtoReflect.Descriptor instead.
 func (*Storage) Descriptor() ([]byte, []int) {
-	return file_store_instance_setting_proto_rawDescGZIP(), []int{4}
+	return file_store_instance_setting_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *Storage) GetId() string {
@@ -868,7 +1291,7 @@ type InstanceStorageSetting struct {
 
 func (x *InstanceStorageSetting) Reset() {
 	*x = InstanceStorageSetting{}
-	mi := &file_store_instance_setting_proto_msgTypes[5]
+	mi := &file_store_instance_setting_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -880,7 +1303,7 @@ func (x *InstanceStorageSetting) String() string {
 func (*InstanceStorageSetting) ProtoMessage() {}
 
 func (x *InstanceStorageSetting) ProtoReflect() protoreflect.Message {
-	mi := &file_store_instance_setting_proto_msgTypes[5]
+	mi := &file_store_instance_setting_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -893,7 +1316,7 @@ func (x *InstanceStorageSetting) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstanceStorageSetting.ProtoReflect.Descriptor instead.
 func (*InstanceStorageSetting) Descriptor() ([]byte, []int) {
-	return file_store_instance_setting_proto_rawDescGZIP(), []int{5}
+	return file_store_instance_setting_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *InstanceStorageSetting) GetStorageType() InstanceStorageSetting_StorageType {
@@ -950,7 +1373,7 @@ type StorageS3Config struct {
 
 func (x *StorageS3Config) Reset() {
 	*x = StorageS3Config{}
-	mi := &file_store_instance_setting_proto_msgTypes[6]
+	mi := &file_store_instance_setting_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -962,7 +1385,7 @@ func (x *StorageS3Config) String() string {
 func (*StorageS3Config) ProtoMessage() {}
 
 func (x *StorageS3Config) ProtoReflect() protoreflect.Message {
-	mi := &file_store_instance_setting_proto_msgTypes[6]
+	mi := &file_store_instance_setting_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -975,7 +1398,7 @@ func (x *StorageS3Config) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StorageS3Config.ProtoReflect.Descriptor instead.
 func (*StorageS3Config) Descriptor() ([]byte, []int) {
-	return file_store_instance_setting_proto_rawDescGZIP(), []int{6}
+	return file_store_instance_setting_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *StorageS3Config) GetAccessKeyId() string {
@@ -1040,7 +1463,7 @@ type InstanceTagMetadata struct {
 
 func (x *InstanceTagMetadata) Reset() {
 	*x = InstanceTagMetadata{}
-	mi := &file_store_instance_setting_proto_msgTypes[7]
+	mi := &file_store_instance_setting_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1052,7 +1475,7 @@ func (x *InstanceTagMetadata) String() string {
 func (*InstanceTagMetadata) ProtoMessage() {}
 
 func (x *InstanceTagMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_store_instance_setting_proto_msgTypes[7]
+	mi := &file_store_instance_setting_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1065,7 +1488,7 @@ func (x *InstanceTagMetadata) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstanceTagMetadata.ProtoReflect.Descriptor instead.
 func (*InstanceTagMetadata) Descriptor() ([]byte, []int) {
-	return file_store_instance_setting_proto_rawDescGZIP(), []int{7}
+	return file_store_instance_setting_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *InstanceTagMetadata) GetBackgroundColor() *color.Color {
@@ -1097,7 +1520,7 @@ type InstanceTagsSetting struct {
 
 func (x *InstanceTagsSetting) Reset() {
 	*x = InstanceTagsSetting{}
-	mi := &file_store_instance_setting_proto_msgTypes[8]
+	mi := &file_store_instance_setting_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1109,7 +1532,7 @@ func (x *InstanceTagsSetting) String() string {
 func (*InstanceTagsSetting) ProtoMessage() {}
 
 func (x *InstanceTagsSetting) ProtoReflect() protoreflect.Message {
-	mi := &file_store_instance_setting_proto_msgTypes[8]
+	mi := &file_store_instance_setting_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1122,7 +1545,7 @@ func (x *InstanceTagsSetting) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstanceTagsSetting.ProtoReflect.Descriptor instead.
 func (*InstanceTagsSetting) Descriptor() ([]byte, []int) {
-	return file_store_instance_setting_proto_rawDescGZIP(), []int{8}
+	return file_store_instance_setting_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *InstanceTagsSetting) GetTags() map[string]*InstanceTagMetadata {
@@ -1141,7 +1564,7 @@ type InstanceNotificationSetting struct {
 
 func (x *InstanceNotificationSetting) Reset() {
 	*x = InstanceNotificationSetting{}
-	mi := &file_store_instance_setting_proto_msgTypes[9]
+	mi := &file_store_instance_setting_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1153,7 +1576,7 @@ func (x *InstanceNotificationSetting) String() string {
 func (*InstanceNotificationSetting) ProtoMessage() {}
 
 func (x *InstanceNotificationSetting) ProtoReflect() protoreflect.Message {
-	mi := &file_store_instance_setting_proto_msgTypes[9]
+	mi := &file_store_instance_setting_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1166,7 +1589,7 @@ func (x *InstanceNotificationSetting) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstanceNotificationSetting.ProtoReflect.Descriptor instead.
 func (*InstanceNotificationSetting) Descriptor() ([]byte, []int) {
-	return file_store_instance_setting_proto_rawDescGZIP(), []int{9}
+	return file_store_instance_setting_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *InstanceNotificationSetting) GetEmail() *InstanceNotificationSetting_EmailSetting {
@@ -1192,7 +1615,7 @@ type InstanceAISetting struct {
 
 func (x *InstanceAISetting) Reset() {
 	*x = InstanceAISetting{}
-	mi := &file_store_instance_setting_proto_msgTypes[10]
+	mi := &file_store_instance_setting_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1204,7 +1627,7 @@ func (x *InstanceAISetting) String() string {
 func (*InstanceAISetting) ProtoMessage() {}
 
 func (x *InstanceAISetting) ProtoReflect() protoreflect.Message {
-	mi := &file_store_instance_setting_proto_msgTypes[10]
+	mi := &file_store_instance_setting_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1217,7 +1640,7 @@ func (x *InstanceAISetting) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstanceAISetting.ProtoReflect.Descriptor instead.
 func (*InstanceAISetting) Descriptor() ([]byte, []int) {
-	return file_store_instance_setting_proto_rawDescGZIP(), []int{10}
+	return file_store_instance_setting_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *InstanceAISetting) GetProviders() []*AIProviderConfig {
@@ -1261,7 +1684,7 @@ type TextGenerationConfig struct {
 
 func (x *TextGenerationConfig) Reset() {
 	*x = TextGenerationConfig{}
-	mi := &file_store_instance_setting_proto_msgTypes[11]
+	mi := &file_store_instance_setting_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1273,7 +1696,7 @@ func (x *TextGenerationConfig) String() string {
 func (*TextGenerationConfig) ProtoMessage() {}
 
 func (x *TextGenerationConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_store_instance_setting_proto_msgTypes[11]
+	mi := &file_store_instance_setting_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1286,7 +1709,7 @@ func (x *TextGenerationConfig) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TextGenerationConfig.ProtoReflect.Descriptor instead.
 func (*TextGenerationConfig) Descriptor() ([]byte, []int) {
-	return file_store_instance_setting_proto_rawDescGZIP(), []int{11}
+	return file_store_instance_setting_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *TextGenerationConfig) GetProviderId() string {
@@ -1316,7 +1739,7 @@ type EmbeddingConfig struct {
 
 func (x *EmbeddingConfig) Reset() {
 	*x = EmbeddingConfig{}
-	mi := &file_store_instance_setting_proto_msgTypes[12]
+	mi := &file_store_instance_setting_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1328,7 +1751,7 @@ func (x *EmbeddingConfig) String() string {
 func (*EmbeddingConfig) ProtoMessage() {}
 
 func (x *EmbeddingConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_store_instance_setting_proto_msgTypes[12]
+	mi := &file_store_instance_setting_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1341,7 +1764,7 @@ func (x *EmbeddingConfig) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EmbeddingConfig.ProtoReflect.Descriptor instead.
 func (*EmbeddingConfig) Descriptor() ([]byte, []int) {
-	return file_store_instance_setting_proto_rawDescGZIP(), []int{12}
+	return file_store_instance_setting_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *EmbeddingConfig) GetProviderId() string {
@@ -1376,7 +1799,7 @@ type AIProviderConfig struct {
 
 func (x *AIProviderConfig) Reset() {
 	*x = AIProviderConfig{}
-	mi := &file_store_instance_setting_proto_msgTypes[13]
+	mi := &file_store_instance_setting_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1388,7 +1811,7 @@ func (x *AIProviderConfig) String() string {
 func (*AIProviderConfig) ProtoMessage() {}
 
 func (x *AIProviderConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_store_instance_setting_proto_msgTypes[13]
+	mi := &file_store_instance_setting_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1401,7 +1824,7 @@ func (x *AIProviderConfig) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AIProviderConfig.ProtoReflect.Descriptor instead.
 func (*AIProviderConfig) Descriptor() ([]byte, []int) {
-	return file_store_instance_setting_proto_rawDescGZIP(), []int{13}
+	return file_store_instance_setting_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *AIProviderConfig) GetId() string {
@@ -1456,7 +1879,7 @@ type TranscriptionConfig struct {
 
 func (x *TranscriptionConfig) Reset() {
 	*x = TranscriptionConfig{}
-	mi := &file_store_instance_setting_proto_msgTypes[14]
+	mi := &file_store_instance_setting_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1468,7 +1891,7 @@ func (x *TranscriptionConfig) String() string {
 func (*TranscriptionConfig) ProtoMessage() {}
 
 func (x *TranscriptionConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_store_instance_setting_proto_msgTypes[14]
+	mi := &file_store_instance_setting_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1481,7 +1904,7 @@ func (x *TranscriptionConfig) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TranscriptionConfig.ProtoReflect.Descriptor instead.
 func (*TranscriptionConfig) Descriptor() ([]byte, []int) {
-	return file_store_instance_setting_proto_rawDescGZIP(), []int{14}
+	return file_store_instance_setting_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *TranscriptionConfig) GetProviderId() string {
@@ -1521,7 +1944,7 @@ type InstanceAccessSetting struct {
 
 func (x *InstanceAccessSetting) Reset() {
 	*x = InstanceAccessSetting{}
-	mi := &file_store_instance_setting_proto_msgTypes[15]
+	mi := &file_store_instance_setting_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1533,7 +1956,7 @@ func (x *InstanceAccessSetting) String() string {
 func (*InstanceAccessSetting) ProtoMessage() {}
 
 func (x *InstanceAccessSetting) ProtoReflect() protoreflect.Message {
-	mi := &file_store_instance_setting_proto_msgTypes[15]
+	mi := &file_store_instance_setting_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1546,7 +1969,7 @@ func (x *InstanceAccessSetting) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstanceAccessSetting.ProtoReflect.Descriptor instead.
 func (*InstanceAccessSetting) Descriptor() ([]byte, []int) {
-	return file_store_instance_setting_proto_rawDescGZIP(), []int{15}
+	return file_store_instance_setting_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *InstanceAccessSetting) GetAccessMode() InstanceAccessMode {
@@ -1568,7 +1991,7 @@ type InstanceUsageLimitsSetting struct {
 
 func (x *InstanceUsageLimitsSetting) Reset() {
 	*x = InstanceUsageLimitsSetting{}
-	mi := &file_store_instance_setting_proto_msgTypes[16]
+	mi := &file_store_instance_setting_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1580,7 +2003,7 @@ func (x *InstanceUsageLimitsSetting) String() string {
 func (*InstanceUsageLimitsSetting) ProtoMessage() {}
 
 func (x *InstanceUsageLimitsSetting) ProtoReflect() protoreflect.Message {
-	mi := &file_store_instance_setting_proto_msgTypes[16]
+	mi := &file_store_instance_setting_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1593,7 +2016,7 @@ func (x *InstanceUsageLimitsSetting) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstanceUsageLimitsSetting.ProtoReflect.Descriptor instead.
 func (*InstanceUsageLimitsSetting) Descriptor() ([]byte, []int) {
-	return file_store_instance_setting_proto_rawDescGZIP(), []int{16}
+	return file_store_instance_setting_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *InstanceUsageLimitsSetting) GetLimits() []*InstanceUsageLimitsSetting_UsageLimit {
@@ -1627,7 +2050,7 @@ type InstanceConfigurationState struct {
 
 func (x *InstanceConfigurationState) Reset() {
 	*x = InstanceConfigurationState{}
-	mi := &file_store_instance_setting_proto_msgTypes[17]
+	mi := &file_store_instance_setting_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1639,7 +2062,7 @@ func (x *InstanceConfigurationState) String() string {
 func (*InstanceConfigurationState) ProtoMessage() {}
 
 func (x *InstanceConfigurationState) ProtoReflect() protoreflect.Message {
-	mi := &file_store_instance_setting_proto_msgTypes[17]
+	mi := &file_store_instance_setting_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1652,7 +2075,7 @@ func (x *InstanceConfigurationState) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstanceConfigurationState.ProtoReflect.Descriptor instead.
 func (*InstanceConfigurationState) Descriptor() ([]byte, []int) {
-	return file_store_instance_setting_proto_rawDescGZIP(), []int{17}
+	return file_store_instance_setting_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *InstanceConfigurationState) GetSerial() int64 {
@@ -1715,7 +2138,7 @@ type InstanceNotificationSetting_EmailSetting struct {
 
 func (x *InstanceNotificationSetting_EmailSetting) Reset() {
 	*x = InstanceNotificationSetting_EmailSetting{}
-	mi := &file_store_instance_setting_proto_msgTypes[19]
+	mi := &file_store_instance_setting_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1727,7 +2150,7 @@ func (x *InstanceNotificationSetting_EmailSetting) String() string {
 func (*InstanceNotificationSetting_EmailSetting) ProtoMessage() {}
 
 func (x *InstanceNotificationSetting_EmailSetting) ProtoReflect() protoreflect.Message {
-	mi := &file_store_instance_setting_proto_msgTypes[19]
+	mi := &file_store_instance_setting_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1740,7 +2163,7 @@ func (x *InstanceNotificationSetting_EmailSetting) ProtoReflect() protoreflect.M
 
 // Deprecated: Use InstanceNotificationSetting_EmailSetting.ProtoReflect.Descriptor instead.
 func (*InstanceNotificationSetting_EmailSetting) Descriptor() ([]byte, []int) {
-	return file_store_instance_setting_proto_rawDescGZIP(), []int{9, 0}
+	return file_store_instance_setting_proto_rawDescGZIP(), []int{12, 0}
 }
 
 func (x *InstanceNotificationSetting_EmailSetting) GetEnabled() bool {
@@ -1836,7 +2259,7 @@ type InstanceUsageLimitsSetting_UsageLimit struct {
 
 func (x *InstanceUsageLimitsSetting_UsageLimit) Reset() {
 	*x = InstanceUsageLimitsSetting_UsageLimit{}
-	mi := &file_store_instance_setting_proto_msgTypes[20]
+	mi := &file_store_instance_setting_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1848,7 +2271,7 @@ func (x *InstanceUsageLimitsSetting_UsageLimit) String() string {
 func (*InstanceUsageLimitsSetting_UsageLimit) ProtoMessage() {}
 
 func (x *InstanceUsageLimitsSetting_UsageLimit) ProtoReflect() protoreflect.Message {
-	mi := &file_store_instance_setting_proto_msgTypes[20]
+	mi := &file_store_instance_setting_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1861,7 +2284,7 @@ func (x *InstanceUsageLimitsSetting_UsageLimit) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use InstanceUsageLimitsSetting_UsageLimit.ProtoReflect.Descriptor instead.
 func (*InstanceUsageLimitsSetting_UsageLimit) Descriptor() ([]byte, []int) {
-	return file_store_instance_setting_proto_rawDescGZIP(), []int{16, 0}
+	return file_store_instance_setting_proto_rawDescGZIP(), []int{19, 0}
 }
 
 func (x *InstanceUsageLimitsSetting_UsageLimit) GetUserIds() []int32 {
@@ -1941,7 +2364,7 @@ type InstanceConfigurationState_ManagedResource struct {
 
 func (x *InstanceConfigurationState_ManagedResource) Reset() {
 	*x = InstanceConfigurationState_ManagedResource{}
-	mi := &file_store_instance_setting_proto_msgTypes[21]
+	mi := &file_store_instance_setting_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1953,7 +2376,7 @@ func (x *InstanceConfigurationState_ManagedResource) String() string {
 func (*InstanceConfigurationState_ManagedResource) ProtoMessage() {}
 
 func (x *InstanceConfigurationState_ManagedResource) ProtoReflect() protoreflect.Message {
-	mi := &file_store_instance_setting_proto_msgTypes[21]
+	mi := &file_store_instance_setting_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1966,7 +2389,7 @@ func (x *InstanceConfigurationState_ManagedResource) ProtoReflect() protoreflect
 
 // Deprecated: Use InstanceConfigurationState_ManagedResource.ProtoReflect.Descriptor instead.
 func (*InstanceConfigurationState_ManagedResource) Descriptor() ([]byte, []int) {
-	return file_store_instance_setting_proto_rawDescGZIP(), []int{17, 0}
+	return file_store_instance_setting_proto_rawDescGZIP(), []int{20, 0}
 }
 
 func (x *InstanceConfigurationState_ManagedResource) GetName() string {
@@ -2061,7 +2484,7 @@ const file_store_instance_setting_proto_rawDesc = "" +
 	"\n" +
 	"secret_key\x18\x01 \x01(\tR\tsecretKey\x12%\n" +
 	"\x0eschema_version\x18\x02 \x01(\tR\rschemaVersion\x12'\n" +
-	"\x0fpayload_version\x18\x03 \x01(\x05R\x0epayloadVersion\"\xd6\x03\n" +
+	"\x0fpayload_version\x18\x03 \x01(\x05R\x0epayloadVersion\"\xf9\x04\n" +
 	"\x16InstanceGeneralSetting\x12<\n" +
 	"\x1adisallow_user_registration\x18\x01 \x01(\bR\x18disallowUserRegistration\x124\n" +
 	"\x16disallow_password_auth\x18\x02 \x01(\bR\x14disallowPasswordAuth\x12+\n" +
@@ -2070,11 +2493,36 @@ const file_store_instance_setting_proto_rawDesc = "" +
 	"\x0ecustom_profile\x18\x05 \x01(\v2\".memos.store.InstanceCustomProfileR\rcustomProfile\x121\n" +
 	"\x15week_start_day_offset\x18\x06 \x01(\x05R\x12weekStartDayOffset\x128\n" +
 	"\x18disallow_change_username\x18\a \x01(\bR\x16disallowChangeUsername\x128\n" +
-	"\x18disallow_change_nickname\x18\b \x01(\bR\x16disallowChangeNickname\"j\n" +
+	"\x18disallow_change_nickname\x18\b \x01(\bR\x16disallowChangeNickname\x12@\n" +
+	"\vbgm_setting\x18\t \x01(\v2\x1f.memos.store.InstanceBgmSettingR\n" +
+	"bgmSetting\x12_\n" +
+	"\x16opening_effect_setting\x18\n" +
+	" \x01(\v2).memos.store.InstanceOpeningEffectSettingR\x14openingEffectSetting\"j\n" +
 	"\x15InstanceCustomProfile\x12\x14\n" +
 	"\x05title\x18\x01 \x01(\tR\x05title\x12 \n" +
 	"\vdescription\x18\x02 \x01(\tR\vdescription\x12\x19\n" +
-	"\blogo_url\x18\x03 \x01(\tR\alogoUrl\"\xa2\x01\n" +
+	"\blogo_url\x18\x03 \x01(\tR\alogoUrl\"\xee\x01\n" +
+	"\x10InstanceBgmTrack\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
+	"\x05title\x18\x02 \x01(\tR\x05title\x12\x16\n" +
+	"\x06artist\x18\x03 \x01(\tR\x06artist\x12\x1b\n" +
+	"\taudio_url\x18\x04 \x01(\tR\baudioUrl\x120\n" +
+	"\x14audio_attachment_uid\x18\x05 \x01(\tR\x12audioAttachmentUid\x12\x1b\n" +
+	"\tcover_url\x18\x06 \x01(\tR\bcoverUrl\x120\n" +
+	"\x14cover_attachment_uid\x18\a \x01(\tR\x12coverAttachmentUid\"\x92\x02\n" +
+	"\x12InstanceBgmSetting\x12\x18\n" +
+	"\aenabled\x18\x01 \x01(\bR\aenabled\x126\n" +
+	"\x17autoplay_on_interaction\x18\x02 \x01(\bR\x15autoplayOnInteraction\x12%\n" +
+	"\x0edefault_volume\x18\x03 \x01(\x02R\rdefaultVolume\x12L\n" +
+	"\x11default_play_mode\x18\x04 \x01(\x0e2 .memos.store.InstanceBgmPlayModeR\x0fdefaultPlayMode\x125\n" +
+	"\x06tracks\x18\x05 \x03(\v2\x1d.memos.store.InstanceBgmTrackR\x06tracks\"\x99\x02\n" +
+	"\x1cInstanceOpeningEffectSetting\x12\x18\n" +
+	"\aenabled\x18\x01 \x01(\bR\aenabled\x12=\n" +
+	"\x05style\x18\x02 \x01(\x0e2'.memos.store.InstanceOpeningEffectStyleR\x05style\x12I\n" +
+	"\fdisplay_mode\x18\x03 \x01(\x0e2&.memos.store.InstanceOpeningEffectModeR\vdisplayMode\x12\x1a\n" +
+	"\bheadline\x18\x04 \x01(\tR\bheadline\x12\x1c\n" +
+	"\tsubtitles\x18\x05 \x03(\tR\tsubtitles\x12\x1b\n" +
+	"\thud_label\x18\x06 \x01(\tR\bhudLabel\"\xa2\x01\n" +
 	"\aStorage\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12,\n" +
@@ -2202,7 +2650,21 @@ const file_store_instance_setting_proto_rawDesc = "" +
 	"\x06ACCESS\x10\b\x12\x10\n" +
 	"\fUSAGE_LIMITS\x10\t\x12\x17\n" +
 	"\x13CONFIGURATION_STATE\x10\n" +
-	"\"\x04\b\x04\x10\x04*\fMEMO_RELATED*s\n" +
+	"\"\x04\b\x04\x10\x04*\fMEMO_RELATED*\xa8\x01\n" +
+	"\x13InstanceBgmPlayMode\x12&\n" +
+	"\"INSTANCE_BGM_PLAY_MODE_UNSPECIFIED\x10\x00\x12!\n" +
+	"\x1dINSTANCE_BGM_PLAY_MODE_RANDOM\x10\x01\x12#\n" +
+	"\x1fINSTANCE_BGM_PLAY_MODE_SEQUENCE\x10\x02\x12!\n" +
+	"\x1dINSTANCE_BGM_PLAY_MODE_SINGLE\x10\x03*\xd1\x01\n" +
+	"\x1aInstanceOpeningEffectStyle\x12-\n" +
+	")INSTANCE_OPENING_EFFECT_STYLE_UNSPECIFIED\x10\x00\x12(\n" +
+	"$INSTANCE_OPENING_EFFECT_STYLE_AURORA\x10\x01\x12/\n" +
+	"+INSTANCE_OPENING_EFFECT_STYLE_CONSTELLATION\x10\x02\x12)\n" +
+	"%INSTANCE_OPENING_EFFECT_STYLE_ZEN_INK\x10\x03*\xa6\x01\n" +
+	"\x19InstanceOpeningEffectMode\x12,\n" +
+	"(INSTANCE_OPENING_EFFECT_MODE_UNSPECIFIED\x10\x00\x12-\n" +
+	")INSTANCE_OPENING_EFFECT_MODE_AMBIENT_HERO\x10\x01\x12,\n" +
+	"(INSTANCE_OPENING_EFFECT_MODE_SPLASH_GATE\x10\x02*s\n" +
 	"\vStorageType\x12\x1c\n" +
 	"\x18STORAGE_TYPE_UNSPECIFIED\x10\x00\x12\x19\n" +
 	"\x15STORAGE_TYPE_DATABASE\x10\x01\x12\x16\n" +
@@ -2240,71 +2702,83 @@ func file_store_instance_setting_proto_rawDescGZIP() []byte {
 	return file_store_instance_setting_proto_rawDescData
 }
 
-var file_store_instance_setting_proto_enumTypes = make([]protoimpl.EnumInfo, 5)
-var file_store_instance_setting_proto_msgTypes = make([]protoimpl.MessageInfo, 22)
+var file_store_instance_setting_proto_enumTypes = make([]protoimpl.EnumInfo, 8)
+var file_store_instance_setting_proto_msgTypes = make([]protoimpl.MessageInfo, 25)
 var file_store_instance_setting_proto_goTypes = []any{
 	(InstanceSettingKey)(0),                            // 0: memos.store.InstanceSettingKey
-	(StorageType)(0),                                   // 1: memos.store.StorageType
-	(AIProviderType)(0),                                // 2: memos.store.AIProviderType
-	(InstanceAccessMode)(0),                            // 3: memos.store.InstanceAccessMode
-	(InstanceStorageSetting_StorageType)(0),            // 4: memos.store.InstanceStorageSetting.StorageType
-	(*InstanceSetting)(nil),                            // 5: memos.store.InstanceSetting
-	(*InstanceBasicSetting)(nil),                       // 6: memos.store.InstanceBasicSetting
-	(*InstanceGeneralSetting)(nil),                     // 7: memos.store.InstanceGeneralSetting
-	(*InstanceCustomProfile)(nil),                      // 8: memos.store.InstanceCustomProfile
-	(*Storage)(nil),                                    // 9: memos.store.Storage
-	(*InstanceStorageSetting)(nil),                     // 10: memos.store.InstanceStorageSetting
-	(*StorageS3Config)(nil),                            // 11: memos.store.StorageS3Config
-	(*InstanceTagMetadata)(nil),                        // 12: memos.store.InstanceTagMetadata
-	(*InstanceTagsSetting)(nil),                        // 13: memos.store.InstanceTagsSetting
-	(*InstanceNotificationSetting)(nil),                // 14: memos.store.InstanceNotificationSetting
-	(*InstanceAISetting)(nil),                          // 15: memos.store.InstanceAISetting
-	(*TextGenerationConfig)(nil),                       // 16: memos.store.TextGenerationConfig
-	(*EmbeddingConfig)(nil),                            // 17: memos.store.EmbeddingConfig
-	(*AIProviderConfig)(nil),                           // 18: memos.store.AIProviderConfig
-	(*TranscriptionConfig)(nil),                        // 19: memos.store.TranscriptionConfig
-	(*InstanceAccessSetting)(nil),                      // 20: memos.store.InstanceAccessSetting
-	(*InstanceUsageLimitsSetting)(nil),                 // 21: memos.store.InstanceUsageLimitsSetting
-	(*InstanceConfigurationState)(nil),                 // 22: memos.store.InstanceConfigurationState
-	nil,                                                // 23: memos.store.InstanceTagsSetting.TagsEntry
-	(*InstanceNotificationSetting_EmailSetting)(nil),   // 24: memos.store.InstanceNotificationSetting.EmailSetting
-	(*InstanceUsageLimitsSetting_UsageLimit)(nil),      // 25: memos.store.InstanceUsageLimitsSetting.UsageLimit
-	(*InstanceConfigurationState_ManagedResource)(nil), // 26: memos.store.InstanceConfigurationState.ManagedResource
-	(*color.Color)(nil),                                // 27: google.type.Color
+	(InstanceBgmPlayMode)(0),                           // 1: memos.store.InstanceBgmPlayMode
+	(InstanceOpeningEffectStyle)(0),                    // 2: memos.store.InstanceOpeningEffectStyle
+	(InstanceOpeningEffectMode)(0),                     // 3: memos.store.InstanceOpeningEffectMode
+	(StorageType)(0),                                   // 4: memos.store.StorageType
+	(AIProviderType)(0),                                // 5: memos.store.AIProviderType
+	(InstanceAccessMode)(0),                            // 6: memos.store.InstanceAccessMode
+	(InstanceStorageSetting_StorageType)(0),            // 7: memos.store.InstanceStorageSetting.StorageType
+	(*InstanceSetting)(nil),                            // 8: memos.store.InstanceSetting
+	(*InstanceBasicSetting)(nil),                       // 9: memos.store.InstanceBasicSetting
+	(*InstanceGeneralSetting)(nil),                     // 10: memos.store.InstanceGeneralSetting
+	(*InstanceCustomProfile)(nil),                      // 11: memos.store.InstanceCustomProfile
+	(*InstanceBgmTrack)(nil),                           // 12: memos.store.InstanceBgmTrack
+	(*InstanceBgmSetting)(nil),                         // 13: memos.store.InstanceBgmSetting
+	(*InstanceOpeningEffectSetting)(nil),               // 14: memos.store.InstanceOpeningEffectSetting
+	(*Storage)(nil),                                    // 15: memos.store.Storage
+	(*InstanceStorageSetting)(nil),                     // 16: memos.store.InstanceStorageSetting
+	(*StorageS3Config)(nil),                            // 17: memos.store.StorageS3Config
+	(*InstanceTagMetadata)(nil),                        // 18: memos.store.InstanceTagMetadata
+	(*InstanceTagsSetting)(nil),                        // 19: memos.store.InstanceTagsSetting
+	(*InstanceNotificationSetting)(nil),                // 20: memos.store.InstanceNotificationSetting
+	(*InstanceAISetting)(nil),                          // 21: memos.store.InstanceAISetting
+	(*TextGenerationConfig)(nil),                       // 22: memos.store.TextGenerationConfig
+	(*EmbeddingConfig)(nil),                            // 23: memos.store.EmbeddingConfig
+	(*AIProviderConfig)(nil),                           // 24: memos.store.AIProviderConfig
+	(*TranscriptionConfig)(nil),                        // 25: memos.store.TranscriptionConfig
+	(*InstanceAccessSetting)(nil),                      // 26: memos.store.InstanceAccessSetting
+	(*InstanceUsageLimitsSetting)(nil),                 // 27: memos.store.InstanceUsageLimitsSetting
+	(*InstanceConfigurationState)(nil),                 // 28: memos.store.InstanceConfigurationState
+	nil,                                                // 29: memos.store.InstanceTagsSetting.TagsEntry
+	(*InstanceNotificationSetting_EmailSetting)(nil),   // 30: memos.store.InstanceNotificationSetting.EmailSetting
+	(*InstanceUsageLimitsSetting_UsageLimit)(nil),      // 31: memos.store.InstanceUsageLimitsSetting.UsageLimit
+	(*InstanceConfigurationState_ManagedResource)(nil), // 32: memos.store.InstanceConfigurationState.ManagedResource
+	(*color.Color)(nil),                                // 33: google.type.Color
 }
 var file_store_instance_setting_proto_depIdxs = []int32{
 	0,  // 0: memos.store.InstanceSetting.key:type_name -> memos.store.InstanceSettingKey
-	6,  // 1: memos.store.InstanceSetting.basic_setting:type_name -> memos.store.InstanceBasicSetting
-	7,  // 2: memos.store.InstanceSetting.general_setting:type_name -> memos.store.InstanceGeneralSetting
-	10, // 3: memos.store.InstanceSetting.storage_setting:type_name -> memos.store.InstanceStorageSetting
-	13, // 4: memos.store.InstanceSetting.tags_setting:type_name -> memos.store.InstanceTagsSetting
-	14, // 5: memos.store.InstanceSetting.notification_setting:type_name -> memos.store.InstanceNotificationSetting
-	15, // 6: memos.store.InstanceSetting.ai_setting:type_name -> memos.store.InstanceAISetting
-	20, // 7: memos.store.InstanceSetting.access_setting:type_name -> memos.store.InstanceAccessSetting
-	21, // 8: memos.store.InstanceSetting.usage_limits_setting:type_name -> memos.store.InstanceUsageLimitsSetting
-	8,  // 9: memos.store.InstanceGeneralSetting.custom_profile:type_name -> memos.store.InstanceCustomProfile
-	1,  // 10: memos.store.Storage.type:type_name -> memos.store.StorageType
-	11, // 11: memos.store.Storage.s3_config:type_name -> memos.store.StorageS3Config
-	4,  // 12: memos.store.InstanceStorageSetting.storage_type:type_name -> memos.store.InstanceStorageSetting.StorageType
-	11, // 13: memos.store.InstanceStorageSetting.s3_config:type_name -> memos.store.StorageS3Config
-	9,  // 14: memos.store.InstanceStorageSetting.storages:type_name -> memos.store.Storage
-	27, // 15: memos.store.InstanceTagMetadata.background_color:type_name -> google.type.Color
-	23, // 16: memos.store.InstanceTagsSetting.tags:type_name -> memos.store.InstanceTagsSetting.TagsEntry
-	24, // 17: memos.store.InstanceNotificationSetting.email:type_name -> memos.store.InstanceNotificationSetting.EmailSetting
-	18, // 18: memos.store.InstanceAISetting.providers:type_name -> memos.store.AIProviderConfig
-	19, // 19: memos.store.InstanceAISetting.transcription:type_name -> memos.store.TranscriptionConfig
-	16, // 20: memos.store.InstanceAISetting.text_generation:type_name -> memos.store.TextGenerationConfig
-	17, // 21: memos.store.InstanceAISetting.embedding:type_name -> memos.store.EmbeddingConfig
-	2,  // 22: memos.store.AIProviderConfig.type:type_name -> memos.store.AIProviderType
-	3,  // 23: memos.store.InstanceAccessSetting.access_mode:type_name -> memos.store.InstanceAccessMode
-	25, // 24: memos.store.InstanceUsageLimitsSetting.limits:type_name -> memos.store.InstanceUsageLimitsSetting.UsageLimit
-	26, // 25: memos.store.InstanceConfigurationState.resources:type_name -> memos.store.InstanceConfigurationState.ManagedResource
-	12, // 26: memos.store.InstanceTagsSetting.TagsEntry.value:type_name -> memos.store.InstanceTagMetadata
-	27, // [27:27] is the sub-list for method output_type
-	27, // [27:27] is the sub-list for method input_type
-	27, // [27:27] is the sub-list for extension type_name
-	27, // [27:27] is the sub-list for extension extendee
-	0,  // [0:27] is the sub-list for field type_name
+	9,  // 1: memos.store.InstanceSetting.basic_setting:type_name -> memos.store.InstanceBasicSetting
+	10, // 2: memos.store.InstanceSetting.general_setting:type_name -> memos.store.InstanceGeneralSetting
+	16, // 3: memos.store.InstanceSetting.storage_setting:type_name -> memos.store.InstanceStorageSetting
+	19, // 4: memos.store.InstanceSetting.tags_setting:type_name -> memos.store.InstanceTagsSetting
+	20, // 5: memos.store.InstanceSetting.notification_setting:type_name -> memos.store.InstanceNotificationSetting
+	21, // 6: memos.store.InstanceSetting.ai_setting:type_name -> memos.store.InstanceAISetting
+	26, // 7: memos.store.InstanceSetting.access_setting:type_name -> memos.store.InstanceAccessSetting
+	27, // 8: memos.store.InstanceSetting.usage_limits_setting:type_name -> memos.store.InstanceUsageLimitsSetting
+	11, // 9: memos.store.InstanceGeneralSetting.custom_profile:type_name -> memos.store.InstanceCustomProfile
+	13, // 10: memos.store.InstanceGeneralSetting.bgm_setting:type_name -> memos.store.InstanceBgmSetting
+	14, // 11: memos.store.InstanceGeneralSetting.opening_effect_setting:type_name -> memos.store.InstanceOpeningEffectSetting
+	1,  // 12: memos.store.InstanceBgmSetting.default_play_mode:type_name -> memos.store.InstanceBgmPlayMode
+	12, // 13: memos.store.InstanceBgmSetting.tracks:type_name -> memos.store.InstanceBgmTrack
+	2,  // 14: memos.store.InstanceOpeningEffectSetting.style:type_name -> memos.store.InstanceOpeningEffectStyle
+	3,  // 15: memos.store.InstanceOpeningEffectSetting.display_mode:type_name -> memos.store.InstanceOpeningEffectMode
+	4,  // 16: memos.store.Storage.type:type_name -> memos.store.StorageType
+	17, // 17: memos.store.Storage.s3_config:type_name -> memos.store.StorageS3Config
+	7,  // 18: memos.store.InstanceStorageSetting.storage_type:type_name -> memos.store.InstanceStorageSetting.StorageType
+	17, // 19: memos.store.InstanceStorageSetting.s3_config:type_name -> memos.store.StorageS3Config
+	15, // 20: memos.store.InstanceStorageSetting.storages:type_name -> memos.store.Storage
+	33, // 21: memos.store.InstanceTagMetadata.background_color:type_name -> google.type.Color
+	29, // 22: memos.store.InstanceTagsSetting.tags:type_name -> memos.store.InstanceTagsSetting.TagsEntry
+	30, // 23: memos.store.InstanceNotificationSetting.email:type_name -> memos.store.InstanceNotificationSetting.EmailSetting
+	24, // 24: memos.store.InstanceAISetting.providers:type_name -> memos.store.AIProviderConfig
+	25, // 25: memos.store.InstanceAISetting.transcription:type_name -> memos.store.TranscriptionConfig
+	22, // 26: memos.store.InstanceAISetting.text_generation:type_name -> memos.store.TextGenerationConfig
+	23, // 27: memos.store.InstanceAISetting.embedding:type_name -> memos.store.EmbeddingConfig
+	5,  // 28: memos.store.AIProviderConfig.type:type_name -> memos.store.AIProviderType
+	6,  // 29: memos.store.InstanceAccessSetting.access_mode:type_name -> memos.store.InstanceAccessMode
+	31, // 30: memos.store.InstanceUsageLimitsSetting.limits:type_name -> memos.store.InstanceUsageLimitsSetting.UsageLimit
+	32, // 31: memos.store.InstanceConfigurationState.resources:type_name -> memos.store.InstanceConfigurationState.ManagedResource
+	18, // 32: memos.store.InstanceTagsSetting.TagsEntry.value:type_name -> memos.store.InstanceTagMetadata
+	33, // [33:33] is the sub-list for method output_type
+	33, // [33:33] is the sub-list for method input_type
+	33, // [33:33] is the sub-list for extension type_name
+	33, // [33:33] is the sub-list for extension extendee
+	0,  // [0:33] is the sub-list for field type_name
 }
 
 func init() { file_store_instance_setting_proto_init() }
@@ -2322,17 +2796,17 @@ func file_store_instance_setting_proto_init() {
 		(*InstanceSetting_AccessSetting)(nil),
 		(*InstanceSetting_UsageLimitsSetting)(nil),
 	}
-	file_store_instance_setting_proto_msgTypes[4].OneofWrappers = []any{
+	file_store_instance_setting_proto_msgTypes[7].OneofWrappers = []any{
 		(*Storage_S3Config)(nil),
 	}
-	file_store_instance_setting_proto_msgTypes[20].OneofWrappers = []any{}
+	file_store_instance_setting_proto_msgTypes[23].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_store_instance_setting_proto_rawDesc), len(file_store_instance_setting_proto_rawDesc)),
-			NumEnums:      5,
-			NumMessages:   22,
+			NumEnums:      8,
+			NumMessages:   25,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

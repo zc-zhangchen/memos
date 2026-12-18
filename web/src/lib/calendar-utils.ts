@@ -60,6 +60,13 @@ export const getLocalMonthTimestampRange = (value: string): LocalTimestampRange 
   return toRange(start, new Date(start.getFullYear(), start.getMonth() + 1, 1));
 };
 
+/** The local calendar year named by `YYYY`, or undefined for an invalid year. */
+export const getLocalYearTimestampRange = (value: string): LocalTimestampRange | undefined => {
+  if (!/^\d{4}$/.test(value)) return undefined;
+  const year = Number(value);
+  return toRange(new Date(year, 0, 1), new Date(year + 1, 0, 1));
+};
+
 /** The CEL timestamp field a time basis is stored under. */
 export const getTimeBasisField = (timeBasis: MemoTimeBasis): "created_ts" | "updated_ts" =>
   timeBasis === "update_time" ? "updated_ts" : "created_ts";

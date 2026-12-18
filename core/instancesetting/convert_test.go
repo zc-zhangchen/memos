@@ -23,6 +23,31 @@ func TestConversionRoundTrips(t *testing.T) {
 			DisallowUserRegistration: true, DisallowPasswordAuth: true, AdditionalScript: "s", AdditionalStyle: "c",
 			WeekStartDayOffset: 1, DisallowChangeUsername: true, DisallowChangeNickname: true,
 			CustomProfile: &storepb.InstanceCustomProfile{Title: "t", Description: "d", LogoUrl: "https://example.com/logo.png"},
+			BgmSetting: &storepb.InstanceBgmSetting{
+				Enabled:               true,
+				AutoplayOnInteraction: true,
+				DefaultVolume:         0.65,
+				DefaultPlayMode:       storepb.InstanceBgmPlayMode_INSTANCE_BGM_PLAY_MODE_RANDOM,
+				Tracks: []*storepb.InstanceBgmTrack{
+					{
+						Id:                 "track-1",
+						Title:              "Nocturne",
+						Artist:             "Memos",
+						AudioUrl:           "/file/attachments/audio-uid/nocturne.mp3",
+						AudioAttachmentUid: "audio-uid",
+						CoverUrl:           "/file/attachments/cover-uid/cover.webp",
+						CoverAttachmentUid: "cover-uid",
+					},
+				},
+			},
+			OpeningEffectSetting: &storepb.InstanceOpeningEffectSetting{
+				Enabled:     true,
+				Style:       storepb.InstanceOpeningEffectStyle_INSTANCE_OPENING_EFFECT_STYLE_AURORA,
+				DisplayMode: storepb.InstanceOpeningEffectMode_INSTANCE_OPENING_EFFECT_MODE_AMBIENT_HERO,
+				Headline:    "Digital Garden",
+				Subtitles:   []string{"Capture thoughts", "Listen quietly"},
+				HudLabel:    "MEMOS · GARDEN",
+			},
 		}}},
 		{Key: storepb.InstanceSettingKey_STORAGE, Value: &storepb.InstanceSetting_StorageSetting{StorageSetting: &storepb.InstanceStorageSetting{
 			StorageType: storepb.InstanceStorageSetting_S3, FilepathTemplate: "assets/{filename}", S3Config: proto.CloneOf(s3),

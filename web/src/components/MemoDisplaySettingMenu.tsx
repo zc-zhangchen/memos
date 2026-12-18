@@ -1,7 +1,16 @@
 import { buttonClasses, Field, Popover, Select, Separator, Switch, Toggle, ToggleGroup, Tooltip } from "@usememos/ui";
-import { ChevronDownIcon, Columns2Icon, Columns3Icon, InfinityIcon, type LucideIcon, Rows3Icon } from "lucide-react";
+import {
+  BookOpenTextIcon,
+  ChevronDownIcon,
+  Columns2Icon,
+  Columns3Icon,
+  InfinityIcon,
+  type LucideIcon,
+  Rows3Icon,
+  ScrollTextIcon,
+} from "lucide-react";
 import type { RefObject } from "react";
-import { MAX_COLUMNS_VALUES, type MemoMaxColumns, useView } from "@/contexts/ViewContext";
+import { MAX_COLUMNS_VALUES, type MemoFeedStyle, type MemoMaxColumns, useView } from "@/contexts/ViewContext";
 import { updateDevicePreferences, useDevicePreferences } from "@/hooks/useDevicePreferences";
 import { cn } from "@/lib/utils";
 import { useTranslate } from "@/utils/i18n";
@@ -22,7 +31,7 @@ const LAYOUT_OPTIONS: Record<MemoMaxColumns, { icon: LucideIcon; key: "layout-li
 
 function MemoDisplaySettingsContent() {
   const t = useTranslate();
-  const { orderByTimeAsc, timeBasis, maxColumns, setTimeBasis, setOrderByTimeAsc, setMaxColumns } = useView();
+  const { orderByTimeAsc, timeBasis, maxColumns, feedStyle, setTimeBasis, setOrderByTimeAsc, setMaxColumns, setFeedStyle } = useView();
   const { fullWidth } = useDevicePreferences();
 
   const timeBasisOptions = { create_time: t("common.created-at"), update_time: t("common.last-updated-at") };
@@ -30,6 +39,21 @@ function MemoDisplaySettingsContent() {
 
   return (
     <div className="flex flex-col gap-3">
+      <ToggleGroup
+        size="md"
+        fullWidth
+        aria-label={t("blog.feed-style")}
+        value={[feedStyle]}
+        onValueChange={([next]) => next && setFeedStyle(next as MemoFeedStyle)}
+      >
+        <Toggle value="blog" icon={<BookOpenTextIcon />}>
+          {t("blog.feed-style-blog")}
+        </Toggle>
+        <Toggle value="stream" icon={<ScrollTextIcon />}>
+          {t("blog.feed-style-stream")}
+        </Toggle>
+      </ToggleGroup>
+
       <ToggleGroup
         size="md"
         fullWidth

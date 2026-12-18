@@ -78,12 +78,63 @@ message InstanceGeneralSetting {
   bool disallow_change_username = 7;
   // disallow_change_nickname disallows changing nickname.
   bool disallow_change_nickname = 8;
+  // bgm_setting configures the instance background music player.
+  InstanceBgmSetting bgm_setting = 9;
+  // opening_effect_setting configures the procedural opening dynamic effect.
+  InstanceOpeningEffectSetting opening_effect_setting = 10;
 }
 
 message InstanceCustomProfile {
   string title = 1;
   string description = 2;
   string logo_url = 3;
+}
+
+enum InstanceBgmPlayMode {
+  INSTANCE_BGM_PLAY_MODE_UNSPECIFIED = 0;
+  INSTANCE_BGM_PLAY_MODE_RANDOM = 1;
+  INSTANCE_BGM_PLAY_MODE_SEQUENCE = 2;
+  INSTANCE_BGM_PLAY_MODE_SINGLE = 3;
+}
+
+message InstanceBgmTrack {
+  string id = 1;
+  string title = 2;
+  string artist = 3;
+  string audio_url = 4;
+  string audio_attachment_uid = 5;
+  string cover_url = 6;
+  string cover_attachment_uid = 7;
+}
+
+message InstanceBgmSetting {
+  bool enabled = 1;
+  bool autoplay_on_interaction = 2;
+  float default_volume = 3;
+  InstanceBgmPlayMode default_play_mode = 4;
+  repeated InstanceBgmTrack tracks = 5;
+}
+
+enum InstanceOpeningEffectStyle {
+  INSTANCE_OPENING_EFFECT_STYLE_UNSPECIFIED = 0;
+  INSTANCE_OPENING_EFFECT_STYLE_AURORA = 1;
+  INSTANCE_OPENING_EFFECT_STYLE_CONSTELLATION = 2;
+  INSTANCE_OPENING_EFFECT_STYLE_ZEN_INK = 3;
+}
+
+enum InstanceOpeningEffectMode {
+  INSTANCE_OPENING_EFFECT_MODE_UNSPECIFIED = 0;
+  INSTANCE_OPENING_EFFECT_MODE_AMBIENT_HERO = 1;
+  INSTANCE_OPENING_EFFECT_MODE_SPLASH_GATE = 2;
+}
+
+message InstanceOpeningEffectSetting {
+  bool enabled = 1;
+  InstanceOpeningEffectStyle style = 2;
+  InstanceOpeningEffectMode display_mode = 3;
+  string headline = 4;
+  repeated string subtitles = 5;
+  string hud_label = 6;
 }
 
 enum StorageType {
