@@ -28,6 +28,7 @@ import { useMemoBlur } from "@/contexts/MemoBlurContext";
 import { MentionResolutionProvider } from "@/contexts/MentionResolutionContext";
 import { useLocalStorage } from "@/hooks";
 import { getMemoViewCount, useBlogAnalytics } from "@/hooks/useBlogAnalytics";
+import { useCanManageMemo } from "@/hooks/useCanManageMemo";
 import { useDevicePreferences } from "@/hooks/useDevicePreferences";
 import useMemoDetailError from "@/hooks/useMemoDetailError";
 import { useInfiniteMemoComments, useInfiniteMemos, useMemo, useMemoRecord } from "@/hooks/useMemoQueries";
@@ -44,6 +45,7 @@ import { State } from "@/types/proto/api/common_pb";
 import type { Memo } from "@/types/proto/api/memo_service_pb";
 import { useTranslate } from "@/utils/i18n";
 import { findMemoAnchorTarget } from "@/utils/markdown-manipulation";
+import { isCreatorOrInstanceAdmin } from "@/utils/user";
 
 const MemoSidebarRegistration = ({
   memo,
@@ -151,6 +153,13 @@ const MemoDetail = () => {
   const resolvedOrigin = resolveMemoDetailOrigin(locationState, { memoArchived: memo?.state === State.ARCHIVED });
   const parentPage = !hasExplicitOrigin && !currentUser && memo?.state !== State.ARCHIVED ? ROUTES.EXPLORE : resolvedOrigin;
   const memoName = memo?.name ?? memoNameFromParams;
+  // A Space admin can make another author's memo private and lose access on save.
+  // Remember only the current visit, so opening a denied link still goes to 404.
+  const canManage = useCanManageMemo(memoFromDirect, currentUser);
+  const [managedVisit, setManagedVisit] = useState<string>();
+  useEffect(() => {
+    if (memoFromDirect && canManage && !isCreatorOrInstanceAdmin(memoFromDirect, currentUser)) setManagedVisit(location.key);
+  }, [memoFromDirect, canManage, currentUser, location.key]);
   const displayMemo = useReactMemo(() => {
     if (!memo) return undefined;
     if (!isShareMode) return memo;
@@ -266,7 +275,9 @@ const MemoDetail = () => {
 
   // Keep the query mounted while revalidating a cached denial. Redirecting
   // earlier would abort the request that could confirm restored access.
-  if (!isShareMode && directUnavailable && directFetchStatus === "idle" && !directError) return <Navigate to="/404" replace />;
+  if (!isShareMode && directUnavailable && directFetchStatus === "idle" && !directError) {
+    return <Navigate to={managedVisit === location.key ? parentPage : "/404"} replace />;
+  }
 
   if (isShareMode) {
     const isNotFound = error instanceof ConnectError && (error.code === Code.NotFound || error.code === Code.Unauthenticated);
